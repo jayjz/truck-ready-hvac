@@ -1,0 +1,6 @@
+Recovery ref: e613ca2d654c631721cd0e61a23498ec2adec1a3
+Archived research files unchanged: 43
+Matching archived SHA-256 manifest entries: 15
+CI YAML parsed and audited for Python matrix, read-only permissions, and local gate parity.
+Validated 40 local links in the updated documents.
+Git working diff whitespace check passed.

@@ -1,0 +1,29 @@
+Python 3.11.17
+Successfully built truck-ready-hvac
+No broken requirements found.
+pip-audit 2.10.1
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+
+Python 3.12.3
+Successfully built truck-ready-hvac
+No broken requirements found.
+pip-audit 2.10.1
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+
+Python 3.13.17
+Successfully built truck-ready-hvac
+No broken requirements found.
+pip-audit 2.10.1
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found
+
+Separate clean runtime install via python -m pip install -r requirements.txt
+Python 3.12.3
+Successfully built truck-ready-hvac
+No broken requirements found.
+truck_ready 0.2.0, streamlit 1.67.0

@@ -1,0 +1,13 @@
+Google Chrome 157.0.8103.78
+Version 1.64.0
+PASS desktop 1440x1000: health, demo, both uploads, no demo fallback, 88% readiness, 7 stage lines, LINESET-50 PICK_UP 1, 2 reorders, JSON and readable PDF (1 page(s)); no horizontal document overflow
+PASS desktop negative.csv: input-specific message; exports unavailable
+PASS desktop missing-column.csv: input-specific message; exports unavailable
+PASS desktop malformed.csv: input-specific message; exports unavailable
+PASS desktop header-only inventory: 0% readiness, 8 reorders for absent SKUs
+PASS desktop blank required job field: row and field shown; exports unavailable
+PASS desktop literal imported text rendered as text; partial stock produces STAGE 1 and PICK_UP 2
+PASS desktop: no JavaScript errors, console warnings, HTTP failures, framework exceptions or external requests
+PASS mobile 390x844: health, demo, both uploads, no demo fallback, 88% readiness, 7 stage lines, LINESET-50 PICK_UP 1, 2 reorders, JSON and readable PDF (1 page(s)); no horizontal document overflow
+PASS mobile invalid quantity remains visible in the main view with sidebar closed
+PASS mobile: no JavaScript errors, console warnings, HTTP failures, framework exceptions or external requests

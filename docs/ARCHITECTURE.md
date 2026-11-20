@@ -1,46 +1,59 @@
 # Architecture
 
-## Goal
+Truck Ready compares one current stock snapshot with the parts needed for submitted jobs. It produces a checklist for staging, pickup, and reorder, then renders that same checklist as JSON and PDF.
 
-Deliver a trustworthy pre-departure parts checklist that a technician can use with zero signal.
-
-The product is deliberately narrow:
-
-1. Jobs + current truck / shop stock
-2. Parts availability evaluation
-3. Prioritized pre-departure checklist (stage / pick-up / reorder)
-4. Offline JSON + printable PDF export
-
-## Layering
-
-```
-┌─────────────────────────────────────────┐
-│  app.py (Streamlit) / future CLI        │  thin presentation
-├─────────────────────────────────────────┤
-│  io.py  ·  export.py  ·  pdf.py  · seed │  adapters (I/O allowed)
-├─────────────────────────────────────────┤
-│  core.py                                │  pure domain logic
-├─────────────────────────────────────────┤
-│  models.py                              │  Pydantic source of truth
-└─────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    CSV[Jobs and inventory CSVs] --> Adapter[io.py]
+    Demo[Demo Company] --> Seed[seed.py]
+    Adapter --> Models[Pydantic Job and InventoryItem]
+    Seed --> Models
+    Models --> Core[core.py]
+    Core --> Results[PartsCheckResult and PreDepartureChecklist]
+    Results --> UI[Streamlit app]
+    Results --> JSON[export.py]
+    Results --> PDF[pdf.py]
 ```
 
-- **models.py** — all public data shapes. Strict validation, SKU normalization, enums.
-- **core.py** — pure functions only. No filesystem, no network, no Streamlit, no CSV. Easy to unit-test and reason about under field conditions.
-- **io.py** — CSV → list[InventoryItem] / list[Job]. Validation errors are turned into clear, row-numbered messages suitable for a contractor.
-- **export.py** — checklist → self-contained JSON for offline use.
-- **pdf.py** — checklist → printable PDF (fpdf2). Thin adapter only.
-- **app.py** — demo + pilot UI. Loads data (demo or CSV), calls core, shows results, offers JSON + PDF download.
+## Runtime boundaries
 
-## Key domain rules (implemented in core)
+| Location | Responsibility |
+|---|---|
+| `models.py` | Domain validation, identifier normalization, enums, and serialization schema. |
+| `io.py` | Parse CSV v1 from paths or streams. Pass field values to Pydantic. Raise file errors and return row warnings with valid models to Python callers. Fill blank BOMs using the core defaults. |
+| `core.py` | Build the stock index, calculate availability, and generate checklist decisions in memory. The checklist model stamps its generation time on construction. |
+| `seed.py` | Provide fixed demo jobs and inventory. |
+| `app.py` | Read the selected data source, gate checklist generation on valid uploads, render results, and offer the two downloads. The checklist is calculated from active inputs on each run, and download clicks reuse the displayed payload. CSV text interpolated into HTML is escaped. |
+| `export.py` and `pdf.py` | Render the same checklist as self-contained JSON and a Letter-size PDF. JSON retains Unicode. The PDF uses standard fonts and replaces unsupported glyphs. |
 
-- Aggregate demand across all jobs for the day so the tech stages once.
-- STAGE whatever quantity is actually on the truck (partial staging is first-class).
-- PICK_UP the shortfall.
-- REORDER when the SKU is below reorder point *or* is completely absent from inventory.
-- Urgency is taken as the highest urgency across jobs that need the part.
-- Per-job availability scores are optimistic (they do not reserve stock across jobs). The checklist readiness score is the honest aggregated view.
+## Decision rules
 
-## Why this shape
+- Sum stock rows by normalized SKU. The first stock row supplies the SKU's descriptive metadata and reorder point. Inputs stay intact.
+- Sum job demand by SKU. Keep the highest urgency and the set of related job IDs.
+- Stage available units and pick up the remaining shortfall. A single SKU can appear in both sections.
+- Suggest reorders for demanded SKUs at or below their reorder point, and for demanded SKUs absent from inventory.
+- The aggregated score is the share of distinct required SKUs fully covered by the supplied inventory. Per-job cards compare that job's part lines with the full snapshot, so two individually ready jobs can compete for the same stock.
+- Blank CSV BOMs use generic job-type defaults under CSV v1. Those defaults describe common parts for a job type. Equipment applicability requires separate exact-model evidence.
 
-Small HVAC shops live in spreadsheets and paper. They will not adopt a multi-agent platform. They will adopt a tool that, in under two minutes, tells the tech what to stage and what to grab before the truck leaves the lot. The architecture protects that promise by keeping the decision engine pure and the adapters thin.
+## Installation and verification
+
+`pyproject.toml` declares direct dependencies and the Hatchling build backend. `requirements.txt` is the Streamlit runtime entry point and uses `constraints/runtime.txt`. The development install uses `constraints/dev.txt`. Both constraints are generated from the project metadata.
+
+To refresh the pins, run these commands from the repository root with uv. Add `--upgrade` when deliberately updating existing pins. Then review the pin diff, run the clean installs and quality gates, and check the resolved packages against a dependency advisory service.
+
+```bash
+uv pip compile --universal --python-version 3.11 pyproject.toml -o constraints/runtime.txt
+uv pip compile --universal --python-version 3.11 --extra dev -c constraints/runtime.txt pyproject.toml -o constraints/dev.txt
+```
+
+GitHub Actions runs lint, formatting, type checking, tests with coverage, dataset validation, and a reference replay comparison on CPython 3.11, 3.12, and 3.13. The Streamlit startup test exercises the demo and upload gate. Local browser verification exercises actual file upload and download.
+
+## Hosting boundary
+
+For a future Streamlit Community Cloud demo, the entry point is `app.py` and the installer reads `requirements.txt`. Choose a Python version from the CI matrix. Local verification used the runtime-only installer and Chromium. The hosted environment, repository settings, and access controls need a separate check before a real-data pilot.
+
+The app has no user accounts or tenant-level authorization. Streamlit handles the live session, uploaded data, and generated media. Use synthetic or anonymized CSVs in shared demos. Checklist downloads include job IDs and part requirements. Treat downloaded artifacts as customer-controlled files.
+
+## Research boundary
+
+`data/research/` and `scripts/research/` support reproducible evidence review. The running app imports neither. All archived compatibility rows have `actionable: false`. A future integration depends on validated pilot inputs, permitted data use, and exact-scope current replacement evidence. [Commercial integration backlog](product/INTEGRATION_BACKLOG.md)

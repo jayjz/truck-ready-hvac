@@ -1,87 +1,45 @@
 # Truck Ready HVAC
 
-**Pre-departure parts checklist for HVAC technicians.**
+Truck Ready turns scheduled jobs and truck stock into a pre-departure checklist. It shows what to stage, what to pick up, and which required parts to reorder. Download the checklist as JSON or a printable PDF for use offline.
 
-Stage the right parts before the truck leaves. Export an offline checklist (JSON or printable PDF) that works with zero signal. Finish more jobs on the first visit.
+## Run locally
 
-This is intentionally a single closed loop:
-
-1. Jobs + current truck stock
-2. Parts availability check
-3. Clear pre-departure checklist
-4. Offline JSON / printable PDF export
-
-No multi-agent platform. No orchestration theater. One high-signal workflow that maps directly to fewer supply-house runs and higher first-time fix rates.
-
-## Quick Start
+Use CPython 3.11–3.13. Create a virtual environment and install the package with its pinned runtime dependencies.
 
 ```bash
-git clone https://github.com/jayjz/truck-ready-hvac.git
-cd truck-ready-hvac
-
 python -m venv .venv
-source .venv/bin/activate          # Linux/macOS
-# .venv\Scripts\activate          # Windows
-
-pip install -e ".[dev]"
-
-# Quality checks
-ruff check src tests
-ruff format --check src tests
-pytest -v
-
-# Launch the demo / pilot UI
-streamlit run app.py
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run app.py --server.address=127.0.0.1
 ```
 
-## Pilot path (real contractor data)
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell.
 
-1. Prepare two CSVs following [docs/CSV_FORMAT.md](docs/CSV_FORMAT.md).
-2. Sample files live in `data/samples/`.
-3. In the Streamlit UI choose **Upload CSVs** and select your inventory + jobs files.
-4. Review the checklist, then download the offline JSON or printable PDF for the tech.
+Choose **Demo Company** to explore the checklist. To use your own data, choose **Upload CSVs** and supply both files. Start with the [sample inventory](data/samples/inventory.csv), [sample jobs](data/samples/jobs.csv), or the templates in the sidebar. Fix any reported row or file errors, then open **Offline Export** to download either format. [CSV format and error behavior](docs/CSV_FORMAT.md)
 
-The core engine never sees the CSV layer — loaders produce domain models, then the pure checklist builder runs unchanged.
+Run locally with real job files. Use synthetic or anonymized files in a shared demo. The current app has no sign-in, account isolation, or durable uploaded-file storage. [Architecture and deployment boundaries](docs/ARCHITECTURE.md)
 
-## What it does
+## Development
 
-- Takes a list of jobs and current truck inventory
-- Calculates which required parts are available vs missing
-- Produces a prioritized pre-departure checklist
-  - Stages what is already on the truck (including partial stock)
-  - Flags shortfalls to pick up
-  - Suggests reorders for low stock or untracked SKUs
-- Exports a self-contained offline JSON payload *and* a printable PDF the tech can use in the field
+In a fresh activated environment, run the same quality gates as CI.
 
-## Status
+```bash
+python -m pip install -c constraints/dev.txt -e ".[dev]"
+python -m pip check
+ruff check app.py src tests scripts/research
+ruff format --check app.py src tests scripts/research
+mypy src app.py
+pytest -v --cov=truck_ready --cov-report=term-missing
+python scripts/research/validate_datasets.py
+python scripts/research/stocking_scenario.py > /tmp/truck-ready-scenario.json
+cmp /tmp/truck-ready-scenario.json docs/research/verification/scenario-results.json
+```
 
-**v0.2.0 — Printable PDF + CSV pilot path**
+Direct runtime and development requirements live in `pyproject.toml`. The generated constraints pin the resolved versions, including transitive dependencies and Python/platform markers. [Dependency maintenance and verification](docs/ARCHITECTURE.md#installation-and-verification)
 
-- [x] Project scaffolding + strict tooling (ruff, mypy, pytest, src layout)
-- [x] Pydantic domain models + Action enum
-- [x] Pure parts availability + checklist engine
-- [x] Partial staging (stage what you have + pick up the rest)
-- [x] Reorder for completely missing SKUs
-- [x] Realistic HVAC seed data
-- [x] Offline JSON export + tests
-- [x] Minimal Streamlit pilot UI
-- [x] GitHub Actions CI (ruff + pytest)
-- [x] CSV loaders + sample data for real contractor pilots
-- [x] Agent context files (`AGENTS.md`, `docs/`)
-- [x] Printable PDF checklist (fpdf2)
-- [ ] Hosted demo link (Streamlit Community Cloud)
+## Project references
 
-## Development Standards
-
-- Python ≥ 3.11
-- `src/` layout
-- Strict typing + mypy
-- Ruff for lint + format
-- Pytest with importlib mode
-- No untyped public functions
-- Small, focused modules
-- Core remains pure (see `AGENTS.md`)
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+- [Repository rehabilitation audit and evidence](docs/rehabilitation/AUDIT.md)
+- [Prioritized commercial integration backlog](docs/product/INTEGRATION_BACKLOG.md)
+- [Archived commercial research](docs/research/commercial-validation.md)
+- [MIT license](LICENSE)
