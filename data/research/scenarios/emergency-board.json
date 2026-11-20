@@ -1,0 +1,46 @@
+{
+  "id": "SYNTHETIC-50-UNIT-BOARD",
+  "synthetic": true,
+  "description": "Illustrative annual planning replay, not a forecast, catalog mapping, or repair instruction.",
+  "part_label": "SYNTHETIC-CONTROL-BOARD",
+  "equipment_population": 50,
+  "verified_covered_population_assumption": 50,
+  "compatibility_confirmed_for_scenario": true,
+  "operational_data_complete": true,
+  "horizon_days": 365,
+  "truck_count": 5,
+  "unit_cost_usd": 275,
+  "annual_carrying_rate": 0.25,
+  "horizon_obsolescence_loss_fraction": 0.10,
+  "existing_spares": 0,
+  "incremental_capital_budget_usd": 2000,
+  "replenishment_days": 7,
+  "shop_accessible_after_hours": true,
+  "supplier_stockout_event_costs_usd": {
+    "incremental_overtime_3h_at_75": 225,
+    "incremental_travel_45miles_at_0_80": 36,
+    "separate_return_visit_regular_labor_1h_at_60": 60,
+    "emergency_supplier_opening_fee_assumption": 75
+  },
+  "shop_delivery_event_costs_usd": {
+    "runner_labor_0_75h_at_75": 56.25,
+    "runner_travel_20miles_at_0_80": 16
+  },
+  "shop_setup_cost_usd": 20,
+  "fleet_setup_cost_usd": 40,
+  "events": [
+    {"day": 30, "truck": 0, "after_hours": true, "covered": true},
+    {"day": 120, "truck": 1, "after_hours": true, "covered": true},
+    {"day": 240, "truck": 2, "after_hours": true, "covered": true}
+  ],
+  "assumptions": [
+    "All money, consumption, stock, replenishment and access inputs are invented for sensitivity analysis; none are measured contractor outcomes or supplier quotes.",
+    "Fifty installations alone imply no board demand. Three events are an explicit scenario choice, not a failure probability.",
+    "Exact OEM and revision eligibility is assumed only inside this synthetic exercise. No actual part is authorized for purchase.",
+    "A separate runner can deliver a shop spare while the technician stays at the customer. Without that access and staffing, the shop case changes.",
+    "The overtime, regular return labor and mileage inputs represent distinct incremental costs; do not count the same hours twice.",
+    "All candidate policies start at target stock, consume one component per covered event and restore that location after seven days when stock was used.",
+    "Repair parts for actual service consumption are common to alternatives and excluded from ranking. Spare working capital is reported separately from carrying expense.",
+    "Holding cost uses full target stock for the horizon as a conservative approximation. Loss fraction is an assumed horizon inventory write-down, not a part failure rate."
+  ]
+}

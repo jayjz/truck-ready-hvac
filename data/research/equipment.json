@@ -1,0 +1,160 @@
+[
+  {
+    "id": "EQF-59TP6",
+    "manufacturer": "Carrier",
+    "brands": [
+      "Carrier"
+    ],
+    "family": "59TP6",
+    "model_scope": "59TP6 family; full model, major/minor revision and serial range required for parts",
+    "market_status": "current_marketed",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-001"
+    ],
+    "notes": "Two-stage variable-speed condensing gas; broad family is a research grouping, not an actionable compatibility key."
+  },
+  {
+    "id": "EQF-926T",
+    "manufacturer": "Carrier",
+    "brands": [
+      "Bryant"
+    ],
+    "family": "926T",
+    "model_scope": "926T family; exact suffix/revision and serial needed",
+    "market_status": "current_marketed",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-002"
+    ],
+    "notes": "Investigated separately from Carrier59TP6. Similarity and shared ownership do not establish components."
+  },
+  {
+    "id": "EQF-PG96VAT",
+    "manufacturer": "Carrier",
+    "brands": [
+      "Payne"
+    ],
+    "family": "PG96VAT",
+    "model_scope": "Historical PG96VAT family in SS-PG96VAT-04; do not merge later PG96VTA",
+    "market_status": "legacy_documented",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-003",
+      "EQ-004"
+    ],
+    "notes": "Legacy service target. Payne brand transition documented; actual installed local population unknown."
+  },
+  {
+    "id": "EQF-S9V2",
+    "manufacturer": "Trane Technologies",
+    "brands": [
+      "Trane",
+      "American Standard"
+    ],
+    "family": "S9V2 research group",
+    "model_scope": "Trane S9V2-VS / 97 Two-Stage Variable Speed and American Standard Gold S9V2 are separate branded model scopes",
+    "market_status": "current_marketed",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-005",
+      "EQ-006"
+    ],
+    "notes": "Single landscape research group spanning two separately inspected brands; neither full-model nor parts equivalence asserted. Trane VS and non-VS differ."
+  },
+  {
+    "id": "EQF-EL296V",
+    "manufacturer": "Lennox",
+    "brands": [
+      "Lennox"
+    ],
+    "family": "EL296V",
+    "model_scope": "EL296V family; full size/orientation/model revision and serial required",
+    "market_status": "current_marketed",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-007"
+    ],
+    "notes": "Two-stage variable-speed condensing gas; broader marketing says nothing about igniter generation or board applicability."
+  },
+  {
+    "id": "EQF-GM9S96",
+    "manufacturer": "Daikin Comfort Technologies / Goodman Manufacturing",
+    "brands": [
+      "Goodman"
+    ],
+    "family": "GM9S96",
+    "model_scope": "OEM RP-G2346A covers exact AA/AB variants including GM9S960603BNAA and GM9S960603BNAB",
+    "market_status": "unresolved",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-008",
+      "EQ-025"
+    ],
+    "notes": "Service family verified. Current marketing unresolved after old route404; no discontinuation inferred. Revision-sensitive board example in compatibility dataset."
+  },
+  {
+    "id": "EQF-AM9S96",
+    "manufacturer": "Goodman Company, L.P. (Amana brand under license)",
+    "brands": [
+      "Amana"
+    ],
+    "family": "AM9S96",
+    "model_scope": "Historical AM9S96 family in SS-AM9S96/AC9S96 February2022; no Goodman mapping inheritance",
+    "market_status": "unresolved",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-009",
+      "EQ-026"
+    ],
+    "notes": "Single-stage multi-speed ECM. Service literature verified; current marketing unresolved after route404."
+  },
+  {
+    "id": "EQF-DM96VC",
+    "manufacturer": "Daikin Comfort Technologies",
+    "brands": [
+      "Daikin"
+    ],
+    "family": "DM96VC",
+    "model_scope": "DM96VC two-stage communicating gas furnace; exact suffix/serial required",
+    "market_status": "current_marketed",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-010"
+    ],
+    "notes": "Variable-speed family with OEM service manual links; web capacity anomaly excluded from dataset."
+  },
+  {
+    "id": "EQF-R96V",
+    "manufacturer": "Rheem Manufacturing",
+    "brands": [
+      "Rheem",
+      "Ruud"
+    ],
+    "family": "R96V / U96V service research group",
+    "model_scope": "Rheem R96V and Ruud U96V are separate model families investigated together; R962V is a distinct current expansion lead",
+    "market_status": "legacy_documented",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-011",
+      "EQ-012",
+      "EQ-013"
+    ],
+    "notes": "Historical/service targets, not an OEM discontinuation assertion. Ruud currentR962V inspected separately; no cross-brand compatibility assumed."
+  },
+  {
+    "id": "EQF-GMH95",
+    "manufacturer": "Goodman Manufacturing",
+    "brands": [
+      "Goodman"
+    ],
+    "family": "GMH95",
+    "model_scope": "OEM RP-408E July2010; exact sample GMH950703BXAD=M7",
+    "market_status": "legacy_documented",
+    "regional_prevalence_status": "unresolved_no_verified_brand_model_installation_counts",
+    "source_ids": [
+      "EQ-014"
+    ],
+    "notes": "Legacy service coverage candidate. Historic OEM board may be discontinued; current procurement must pass compatibility/supersession gates."
+  }
+]

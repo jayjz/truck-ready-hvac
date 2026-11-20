@@ -1,0 +1,33 @@
+src/truck_ready/export.py:15: error: Missing type arguments for generic type "dict"  [type-arg]
+src/truck_ready/core.py:147: error: Unused "type: ignore" comment  [unused-ignore]
+src/truck_ready/core.py:147: error: No overload variant of "int" matches argument type "object"  [call-overload]
+src/truck_ready/core.py:147: note: Error code "call-overload" not covered by "type: ignore[arg-type]" comment
+src/truck_ready/core.py:147: note: Possible overload variants:
+src/truck_ready/core.py:147: note:     def int(str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc = ..., /) -> int
+src/truck_ready/core.py:147: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+src/truck_ready/core.py:162: error: Unused "type: ignore" comment  [unused-ignore]
+src/truck_ready/core.py:162: error: No overload variant of "int" matches argument type "object"  [call-overload]
+src/truck_ready/core.py:162: note: Error code "call-overload" not covered by "type: ignore[arg-type]" comment
+src/truck_ready/core.py:162: note: Possible overload variants:
+src/truck_ready/core.py:162: note:     def int(str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc = ..., /) -> int
+src/truck_ready/core.py:162: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+src/truck_ready/core.py:166: error: Unused "type: ignore" comment  [unused-ignore]
+src/truck_ready/core.py:166: error: No overload variant of "set" matches argument type "object"  [call-overload]
+src/truck_ready/core.py:166: note: Error code "call-overload" not covered by "type: ignore[arg-type]" comment
+src/truck_ready/core.py:166: note: Possible overload variants:
+src/truck_ready/core.py:166: note:     def [_T] set() -> set[_T]
+src/truck_ready/core.py:166: note:     def [_T] set(Iterable[_T], /) -> set[_T]
+src/truck_ready/core.py:234: error: Unused "type: ignore" comment  [unused-ignore]
+src/truck_ready/core.py:234: error: No overload variant of "int" matches argument type "object"  [call-overload]
+src/truck_ready/core.py:234: note: Error code "call-overload" not covered by "type: ignore[arg-type]" comment
+src/truck_ready/core.py:234: note: Possible overload variants:
+src/truck_ready/core.py:234: note:     def int(str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc = ..., /) -> int
+src/truck_ready/core.py:234: note:     def int(str | bytes | bytearray, /, base: SupportsIndex) -> int
+src/truck_ready/io.py:10: error: Module "truck_ready.io" does not explicitly export attribute "CSVLoadError"  [attr-defined]
+src/truck_ready/io.py:10: error: Module "truck_ready.io" does not explicitly export attribute "load_inventory_csv"  [attr-defined]
+src/truck_ready/io.py:10: error: Module "truck_ready.io" does not explicitly export attribute "load_jobs_csv"  [attr-defined]
+src/truck_ready/__init__.py:9: error: Module "truck_ready.io" does not explicitly export attribute "CSVLoadError"  [attr-defined]
+src/truck_ready/__init__.py:9: error: Module "truck_ready.io" does not explicitly export attribute "load_inventory_csv"  [attr-defined]
+src/truck_ready/__init__.py:9: error: Module "truck_ready.io" does not explicitly export attribute "load_jobs_csv"  [attr-defined]
+pyproject.toml: note: unused section(s): module = ['streamlit.*']
+Found 15 errors in 4 files (checked 7 source files)

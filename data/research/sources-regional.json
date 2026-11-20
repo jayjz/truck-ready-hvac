@@ -1,0 +1,93 @@
+[
+  {
+    "id": "REG-001",
+    "title": "Jay personal homepage",
+    "url": "https://jaysystems.dev",
+    "publisher": "JaySystems",
+    "source_type": "official_business_website",
+    "document_revision": null,
+    "locator": "Opening introduction and selected engineering projects",
+    "observation": "Homepage presents a personal engineering notebook and mentions HVAC/construction experience; no Truck Ready offer or pilot conversion path observed.",
+    "limitations": "Retrieved via Firecrawl before quota exhaustion; web fallback could not read. This does not establish employment history independently.",
+    "access_status": "retrieved_public",
+    "retrieved_on": "2026-11-20"
+  },
+  {
+    "id": "REG-002",
+    "title": "F.W. Webb Fitchburg branch",
+    "url": "https://www.fwwebb.com/locations/branch.php?st=MA&city=Fitchburg",
+    "publisher": "F.W. Webb",
+    "source_type": "official_distributor_branch",
+    "document_revision": null,
+    "locator": "Wholesale hours and after-hours emergency section",
+    "observation": "Fitchburg branch lists weekday/Saturday counter hours, Sunday closed and an after-hours emergency line.",
+    "limitations": "Firecrawl full-page read succeeded; web fallback403. A contact line is not a guaranteed opening, stocked SKU, fee or response time.",
+    "access_status": "retrieved_public",
+    "retrieved_on": "2026-11-20"
+  },
+  {
+    "id": "REG-003",
+    "title": "F.W. Webb wholesale locations",
+    "url": "https://www.fwwebb.com/locations/index.php",
+    "publisher": "F.W. Webb",
+    "source_type": "official_distributor_locator",
+    "document_revision": null,
+    "locator": "MA/NH branch lists",
+    "observation": "Wholesale branches listed in Massachusetts and New Hampshire including Lowell, Woburn, Manchester and Nashua.",
+    "limitations": "Branch presence is not exact-part availability or installation prevalence.",
+    "access_status": "retrieved_public",
+    "retrieved_on": "2026-11-20"
+  },
+  {
+    "id": "REG-004",
+    "title": "Johnstone Supply store589 contact and branch list",
+    "url": "https://www.johnstonesupply.com/store589/contact-us",
+    "publisher": "Johnstone Supply",
+    "source_type": "official_distributor_locator",
+    "document_revision": null,
+    "locator": "Lowell, Manchester, Portsmouth, Woburn; sign-in requirement",
+    "observation": "Lists target-region branches and states local price, availability and orders require identifying a store and signing in.",
+    "limitations": "Live Firecrawl read showed Portsmouth winter hours effective2026-11-23; web cached version omitted that update. Confirm hours directly. No local stock or account prices accessed.",
+    "access_status": "retrieved_public",
+    "retrieved_on": "2026-11-20"
+  },
+  {
+    "id": "REG-005",
+    "title": "United Refrigeration branch locator",
+    "url": "https://www.uri.com/branchlocator",
+    "publisher": "United Refrigeration",
+    "source_type": "official_distributor_locator",
+    "document_revision": null,
+    "locator": "Rows38 Salem NH,41 Manchester NH,44 Woburn MA,40 Springfield MA",
+    "observation": "Locator gives target-region branch addresses and weekday hours; Salem row lists7 Raymond Avenue BuildingB Units1-5.",
+    "limitations": "Public page has JS/cookie notices and unlabeled table fields; do not infer emergency-service guarantees from trailing phone numbers. No SKU availability verified.",
+    "access_status": "retrieved_public",
+    "retrieved_on": "2026-11-20"
+  },
+  {
+    "id": "REG-006",
+    "title": "Homans product line card",
+    "url": "https://resource.carrierenterprise.com/is/content/Watscocom/ce_hom_home_20251217_line-card_documentpdf",
+    "publisher": "Homans Associates / Carrier Enterprise",
+    "source_type": "official_distributor_line_card",
+    "document_revision": "URL identifies2025-12-17; printed revision not established",
+    "locator": "PDF p1 replacement parts/residential equipment and market footnote; p2 branch list",
+    "observation": "Lists Bryant/Carrier replacement parts, Bryant residential unitary equipment and branches in MA and ManchesterNH. Some lines limited to selected markets.",
+    "limitations": "Not all brands available at every branch; no part-specific stock or authorization for every branch established. Two-page card read through web.",
+    "access_status": "retrieved_public",
+    "retrieved_on": "2026-11-20"
+  },
+  {
+    "id": "REG-007",
+    "title": "F.W. Webb expands Rheem partnership",
+    "url": "https://www.fwwebb.com/news/2025/partnership-with-rheem.php",
+    "publisher": "F.W. Webb",
+    "source_type": "official_distributor_announcement",
+    "document_revision": "2025-01-09",
+    "locator": "Announcement lead paragraphs",
+    "observation": "Distributor announced expansion to Rheem HVAC equipment and parts across Northeast.",
+    "limitations": "Read official indexed full-text search result; direct web fetch403. Territory-level relationship, not stock, furnace model prevalence or service response.",
+    "access_status": "indexed_content_only",
+    "retrieved_on": "2026-11-20"
+  }
+]

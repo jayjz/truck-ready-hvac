@@ -1,0 +1,103 @@
+{
+  "as_of": "2026-11-20",
+  "baseline_commit": "d1f4d53313c6a8a1a5c92cb12670e8f551bb8edb",
+  "checks": [
+    {
+      "check": "research-lint",
+      "command": "/tmp/truck-ready-research-venv/bin/ruff check scripts/research tests/research",
+      "exit_code": 0,
+      "log": "docs/research/verification/research-lint.txt"
+    },
+    {
+      "check": "research-format",
+      "command": "/tmp/truck-ready-research-venv/bin/ruff format --check scripts/research tests/research",
+      "exit_code": 0,
+      "log": "docs/research/verification/research-format.txt"
+    },
+    {
+      "check": "research-tests",
+      "command": "/usr/bin/python3 -m unittest discover -s tests/research -v",
+      "exit_code": 0,
+      "log": "docs/research/verification/research-tests.txt"
+    },
+    {
+      "check": "dataset-validation",
+      "command": "/usr/bin/python3 scripts/research/validate_datasets.py",
+      "exit_code": 0,
+      "log": "docs/research/verification/dataset-validation.txt"
+    },
+    {
+      "check": "final-baseline-lint",
+      "command": "/tmp/truck-ready-research-venv/bin/ruff check src tests",
+      "exit_code": 1,
+      "log": "docs/research/verification/final-baseline-lint.txt"
+    },
+    {
+      "check": "final-baseline-format",
+      "command": "/tmp/truck-ready-research-venv/bin/ruff format --check src tests",
+      "exit_code": 0,
+      "log": "docs/research/verification/final-baseline-format.txt"
+    },
+    {
+      "check": "final-baseline-pytest",
+      "command": "/tmp/truck-ready-research-venv/bin/pytest -v --cov=truck_ready --cov-report=term-missing",
+      "exit_code": 2,
+      "log": "docs/research/verification/final-baseline-pytest.txt"
+    },
+    {
+      "check": "final-baseline-mypy",
+      "command": "/tmp/truck-ready-research-venv/bin/mypy src",
+      "exit_code": 1,
+      "log": "docs/research/verification/final-baseline-mypy.txt"
+    },
+    {
+      "check": "diff-whitespace",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "log": "docs/research/verification/diff-whitespace.txt"
+    }
+  ],
+  "baseline_failures_preserved": true,
+  "runtime_changes": false,
+  "additional_checks": {
+    "local_markdown_links": {
+      "exit_code": 0,
+      "checked": 66,
+      "missing": []
+    },
+    "manifest_sha256": {
+      "exit_code": 0,
+      "entries": 15
+    },
+    "all_added_text_whitespace": {
+      "exit_code": 0,
+      "files": 43
+    },
+    "tracked_baseline_preserved": {
+      "exit_code": 0,
+      "command": "git diff --exit-code d1f4d53313c6a8a1a5c92cb12670e8f551bb8edb --"
+    },
+    "required_deliverables": {
+      "exit_code": 0,
+      "files": [
+        "docs/research/repository-audit.md",
+        "docs/research/equipment-landscape.md",
+        "docs/research/competitive-analysis.md",
+        "docs/research/source-register.md",
+        "docs/research/stocking-methodology.md",
+        "docs/research/commercial-validation.md",
+        "docs/product/mvp-specification.md",
+        "docs/product/execution-plan.md"
+      ]
+    },
+    "scenario_replay_matches_archived_result": {
+      "exit_code": 0
+    }
+  },
+  "independent_review": {
+    "state": "complete",
+    "finding": "Numeric-string days sorted lexically although numeric validation accepted them.",
+    "resolution": "Sort using Decimal numeric value; new regression test passes. Supplied numeric fixture output unchanged.",
+    "research_test_count": 15
+  }
+}

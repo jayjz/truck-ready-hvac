@@ -1,0 +1,264 @@
+[
+  {
+    "id": "C-001",
+    "claim": "Baseline CSV imports fail because io.py contains self-importing tests, not loaders.",
+    "state": "SUPPORTED",
+    "source_ids": [],
+    "artifact_refs": [
+      "src/truck_ready/io.py",
+      "docs/research/verification/baseline-pytest.txt"
+    ],
+    "limitations": "Observed source and four collection errors; no production deployment was tested.",
+    "next_check": "Restore loaders and rerun the complete existing gates.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-002",
+    "claim": "Ten purposively chosen residential furnace research families have manufacturer product or service evidence.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "EQ-001",
+      "EQ-002",
+      "EQ-003",
+      "EQ-005",
+      "EQ-007",
+      "EQ-008",
+      "EQ-009",
+      "EQ-010",
+      "EQ-011",
+      "EQ-014"
+    ],
+    "artifact_refs": [
+      "data/research/equipment.json"
+    ],
+    "limitations": "Research groupings are not uniform BOMs, rankings or local installed counts.",
+    "next_check": "Use paying-customer equipment counts to select initial exact scopes.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-003",
+    "claim": "Regional brand/model installation prevalence for the ten families remains unknown.",
+    "state": "UNRESOLVED",
+    "source_ids": [
+      "EQ-024"
+    ],
+    "artifact_refs": [
+      "data/research/equipment.json"
+    ],
+    "limitations": "Historical MA equipment-type survey cannot establish current brands/full models or southernNH populations.",
+    "next_check": "Obtain de-identified installed/serviced model counts from pilot contractors.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-004",
+    "claim": "24 bounded original OEM mappings cover four full models across three families.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "PART-001",
+      "PART-002",
+      "PART-004"
+    ],
+    "artifact_refs": [
+      "data/research/compatibility.json"
+    ],
+    "limitations": "Original catalogs only; no current supersession, field condition or repair approval established.",
+    "next_check": "Confirm current OEM lookup and exact contractor equipment applicability.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-005",
+    "claim": "No catalog mapping is eligible for a live stocking recommendation in this research.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "PART-001",
+      "PART-002",
+      "PART-004",
+      "PART-007"
+    ],
+    "artifact_refs": [
+      "data/research/compatibility.json"
+    ],
+    "limitations": "Zero actionable rows is a research evidence boundary, not a claim that all OEM parts are unavailable.",
+    "next_check": "Resolve current replacement and procurement evidence for one pilot cohort.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-006",
+    "claim": "GM9S960603BNAA and GM9S960603BNAB have different original control-board assignments.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "PART-001"
+    ],
+    "artifact_refs": [
+      "docs/research/parts-intelligence.md"
+    ],
+    "limitations": "Jan2023 original OEM table pp3/7; present supersession chain unknown.",
+    "next_check": "Reject stem-only input; verify exact suffix and current service part.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-007",
+    "claim": "Equipment/model parts lookup and installed-asset enrichment are documented competitor capabilities.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "COMP-007",
+      "COMP-014",
+      "COMP-015"
+    ],
+    "artifact_refs": [
+      "docs/research/competitive-analysis.md"
+    ],
+    "limitations": "Vendor documentation, not independent mapping accuracy or every-account availability.",
+    "next_check": "Demonstrate exact revision scope and entitlements in vendor demos.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-008",
+    "claim": "Ply documents usage-driven min/max and supplier price/lead-time/reliability selection.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "COMP-013"
+    ],
+    "artifact_refs": [
+      "data/research/competitors.json"
+    ],
+    "limitations": "Not proof of global inventory optimization or measured customer savings.",
+    "next_check": "Ask for same-cohort stock-location/carrying-cost demonstration.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-009",
+    "claim": "Incumbents joint installed-base, stockout-cost and carrying-cost optimization is unresolved.",
+    "state": "UNRESOLVED",
+    "source_ids": [
+      "COMP-001",
+      "COMP-013",
+      "COMP-014"
+    ],
+    "artifact_refs": [
+      "docs/research/competitive-analysis.md"
+    ],
+    "limitations": "Absence in reviewed documentation does not establish feature absence.",
+    "next_check": "Run vendor demos using fifty exact-model units and five trucks.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-010",
+    "claim": "The synthetic board replay selects one central spare at333USD annual comparison cost versus1188USD order-only.",
+    "state": "SUPPORTED",
+    "source_ids": [],
+    "artifact_refs": [
+      "scripts/research/stocking_scenario.py",
+      "data/research/scenarios/emergency-board.json",
+      "docs/research/verification/scenario-results.json"
+    ],
+    "limitations": "Invented costs/events/access; no failure probabilities or real savings established.",
+    "next_check": "Replace assumptions with contractor records and compare sensitivity.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-011",
+    "claim": "AHRI states public directory data cannot seed software/services without a signed data license.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "EQ-017"
+    ],
+    "artifact_refs": [
+      "docs/research/equipment-landscape.md"
+    ],
+    "limitations": "Program permission statement; no license agreement or commercial quote obtained.",
+    "next_check": "If AHRI ingestion becomes necessary, obtain applicable agreement and timing; avoid pilot dependency.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-012",
+    "claim": "ENERGY STAR consumer-page date conflicts with the V5 specification effectiveJuly31 2026.",
+    "state": "CONFLICTED",
+    "source_ids": [
+      "EQ-018",
+      "EQ-019",
+      "EQ-020"
+    ],
+    "artifact_refs": [
+      "docs/research/equipment-landscape.md"
+    ],
+    "limitations": "Consumer-page freshness conflict; not a rebate or installation-legality determination.",
+    "next_check": "Use exact current certified record and full V5 requirements for any later certification claim.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-013",
+    "claim": "Historical MA survey supports material boiler and oil equipment service scope.",
+    "state": "SUPPORTED",
+    "source_ids": [
+      "EQ-024"
+    ],
+    "artifact_refs": [
+      "docs/research/equipment-landscape.md"
+    ],
+    "limitations": "2022report equipment-presence estimates and sample caveat; not2026 census or exclusive market shares.",
+    "next_check": "Validate paying-contractor service mix before expansion.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-014",
+    "claim": "Target customers will pay500USD for a30day readiness pilot.",
+    "state": "UNRESOLVED",
+    "source_ids": [],
+    "artifact_refs": [
+      "docs/research/commercial-validation.md"
+    ],
+    "limitations": "Proposed price only; no interviews, commitments, payment or outreach in this run.",
+    "next_check": "Offer bounded pilot to qualified owners and record paid acceptance/refusal.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-015",
+    "claim": "Existing Python/Streamlit plus manual evidence review can support the smallest pilot after baseline repair.",
+    "state": "INFERRED",
+    "source_ids": [],
+    "artifact_refs": [
+      "app.py",
+      "src/truck_ready/core.py",
+      "src/truck_ready/models.py",
+      "docs/product/mvp-specification.md"
+    ],
+    "limitations": "Current app does not ingest equipment or calculate economic stock policies and fails imports.",
+    "next_check": "Restore CSV path then time one small cohort review before building more UI.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-016",
+    "claim": "Regional distributor branches exist, but exact-part emergency availability and contractor cost remain unknown.",
+    "state": "UNRESOLVED",
+    "source_ids": [
+      "REG-002",
+      "REG-004",
+      "REG-005",
+      "REG-006",
+      "REG-007"
+    ],
+    "artifact_refs": [
+      "docs/research/commercial-validation.md"
+    ],
+    "limitations": "Locations and emergency contact lines are not stock reservations or fee/response guarantees.",
+    "next_check": "Have contractor confirm branch, exact OEM number, fee, lead time and access with timestamp.",
+    "assessed_on": "2026-11-20"
+  },
+  {
+    "id": "C-017",
+    "claim": "A narrow paid readiness service is commercially testable, but a defensible SaaS advantage is unproven.",
+    "state": "INFERRED",
+    "source_ids": [
+      "COMP-007",
+      "COMP-013",
+      "COMP-014"
+    ],
+    "artifact_refs": [
+      "docs/research/commercial-validation.md"
+    ],
+    "limitations": "No measured demand, outcome study, current procurement catalog or evidence-maintenance unit economics.",
+    "next_check": "Ten owner interviews, two paid pilots, actual delivery effort and incumbent comparison within30days.",
+    "assessed_on": "2026-11-20"
+  }
+]

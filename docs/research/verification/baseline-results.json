@@ -1,0 +1,26 @@
+{
+  "baseline_commit": "d1f4d53313c6a8a1a5c92cb12670e8f551bb8edb",
+  "retrieved_on": "2026-11-20",
+  "commands": [
+    {
+      "command": "/tmp/truck-ready-research-venv/bin/ruff check src tests",
+      "exit_code": 1,
+      "log": "baseline-lint.txt"
+    },
+    {
+      "command": "/tmp/truck-ready-research-venv/bin/ruff format --check src tests",
+      "exit_code": 0,
+      "log": "baseline-format.txt"
+    },
+    {
+      "command": "/tmp/truck-ready-research-venv/bin/pytest -v --cov=truck_ready --cov-report=term-missing",
+      "exit_code": 2,
+      "log": "baseline-pytest.txt"
+    },
+    {
+      "command": "/tmp/truck-ready-research-venv/bin/mypy src",
+      "exit_code": 1,
+      "log": "baseline-mypy.txt"
+    }
+  ]
+}

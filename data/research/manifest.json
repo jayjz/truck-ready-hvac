@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-20",
+  "baseline_commit": "d1f4d53313c6a8a1a5c92cb12670e8f551bb8edb",
+  "research_branch": "research/commercial-validation-2026-11-20",
+  "data_purpose": "Bounded research; no current actionable catalog or real savings claim.",
+  "third_party_rights": "External documents retain their own rights; no AHRI data or full catalogs bundled.",
+  "files": [
+    {
+      "path": "data/research/claims.json",
+      "sha256": "eb13ae11a9f5d81d2bb86a0a7324fafd665b59f1934ff73381c8ead9982c8ae0"
+    },
+    {
+      "path": "data/research/compatibility.json",
+      "sha256": "2a2fa620a4f84a2ad0bfe799549f7ef0edd67cdbb4d4fe0eda2b1a181f6924ea"
+    },
+    {
+      "path": "data/research/competitors.json",
+      "sha256": "58d44e6f826d0d8607a6d535afcf05a9b8c7ae6fb1af8ef94120fccb9100447b"
+    },
+    {
+      "path": "data/research/equipment.json",
+      "sha256": "68ceb311ef2b8a77c6857181a09709442077750d6d221ae0609a30d73494f465"
+    },
+    {
+      "path": "data/research/parts.json",
+      "sha256": "1746b451fef299d5b5d46b56602396e5680f66aa3016eab519dd53044f805bc0"
+    },
+    {
+      "path": "data/research/scenarios/emergency-board.json",
+      "sha256": "52f788fb5b231d48af4dbcce1fea5ca72b9a0f8b2a9bbaf70507a32e075d7680"
+    },
+    {
+      "path": "data/research/sources-competitive.json",
+      "sha256": "e9b034634f99b865b0b1e31aa5b2500068a57b75506f8db61d4682543325eb9e"
+    },
+    {
+      "path": "data/research/sources-equipment.json",
+      "sha256": "b5baebb38fa7affcc0ecd18b490cce8a8b38fa1f42d5022d0c65706a9beccb24"
+    },
+    {
+      "path": "data/research/sources-parts.json",
+      "sha256": "3a767ca887bcdc39293735c3074d05daa1b509ebcfe129190876605eb42cdf10"
+    },
+    {
+      "path": "data/research/sources-regional.json",
+      "sha256": "22b7406f22acc2476ce84f51625838f505c938cc5668f1183922718af8105b43"
+    },
+    {
+      "path": "data/research/templates/pilot-events.csv",
+      "sha256": "fab72d54271db09b62fbd078516c889a209af63b16738d1ccde529e76a022b25"
+    },
+    {
+      "path": "data/research/templates/pilot-weekly.csv",
+      "sha256": "8b1599cedc4a347dc1d464593517cd3d763d6c85a7307b30d2f1b4f084284ad9"
+    },
+    {
+      "path": "scripts/research/stocking_scenario.py",
+      "sha256": "ce0ba742e7f4d38ffc97ab9a491a2087524423ba757ae895a76d79fe86f911f1"
+    },
+    {
+      "path": "scripts/research/validate_datasets.py",
+      "sha256": "f2df58da168e8329440c2e221f1687545221e198f6427a6957fb77924a162e7f"
+    },
+    {
+      "path": "tests/research/test_research.py",
+      "sha256": "eeb7c303156216f1e5cc5cacc4af99ae9260287bd2f2e46a3c01f2d8a9c60ac2"
+    }
+  ]
+}
