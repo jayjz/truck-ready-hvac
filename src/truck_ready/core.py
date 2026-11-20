@@ -7,6 +7,7 @@ and reason about. Side effects (CSV load, export, UI) live outside this module.
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import dataclass, field
 
 from truck_ready.models import (
     Action,
@@ -40,7 +41,6 @@ def build_stock_index(inventory: list[InventoryItem]) -> dict[str, InventoryItem
             index[item.sku] = item
 
     return index
-    return {item.sku: item for item in inventory}
 
 
 def check_job_parts(
@@ -111,6 +111,14 @@ def _urgency_rank(urgency: Urgency) -> int:
     return order[urgency]
 
 
+@dataclass
+class _PartDemand:
+    quantity: int = 0
+    urgency: Urgency = Urgency.LOW
+    jobs: set[str] = field(default_factory=set)
+    name: str = ""
+
+
 def build_pre_departure_checklist(
     jobs: list[Job],
     inventory: list[InventoryItem],
@@ -125,32 +133,20 @@ def build_pre_departure_checklist(
     - If 0 < available < needed → STAGE what is on the truck AND
       PICK_UP the shortfall. Both lines appear.
     - If available == 0 → PICK_UP the full need.
-    - REORDER when the part is below reorder point, or when the SKU
+    - REORDER when the part is at or below reorder point, or when the SKU
       is completely absent from inventory (not stocked at all).
     """
-    results = check_all_jobs(jobs, inventory)
     stock_index = build_stock_index(inventory)
+    demand: dict[str, _PartDemand] = defaultdict(_PartDemand)
 
-    # Aggregate demand: sku → total needed, highest urgency, job ids, name
-    demand: dict[str, dict[str, object]] = defaultdict(
-        lambda: {
-            "needed": 0,
-            "urgency": Urgency.LOW,
-            "jobs": [],
-            "name": "",
-        }
-    )
-
-    for job, result in zip(jobs, results, strict=True):
-        for part in result.parts:
+    for job in jobs:
+        for part in job.required_parts:
             entry = demand[part.sku]
-            entry["needed"] = int(entry["needed"]) + part.quantity_needed  # type: ignore[arg-type]
-            entry["name"] = part.name
-            jobs_list: list[str] = entry["jobs"]  # type: ignore[assignment]
-            jobs_list.append(job.job_id)
-            current_urgency: Urgency = entry["urgency"]  # type: ignore[assignment]
-            if _urgency_rank(part.urgency) < _urgency_rank(current_urgency):
-                entry["urgency"] = part.urgency
+            entry.quantity += part.quantity_needed
+            entry.name = part.name
+            entry.jobs.add(job.job_id)
+            if _urgency_rank(part.urgency) < _urgency_rank(entry.urgency):
+                entry.urgency = part.urgency
 
     to_stage: list[ChecklistItem] = []
     missing: list[ChecklistItem] = []
@@ -159,11 +155,11 @@ def build_pre_departure_checklist(
     for sku, info in demand.items():
         on_hand = stock_index.get(sku)
         available = on_hand.quantity if on_hand else 0
-        needed = int(info["needed"])  # type: ignore[arg-type]
+        needed = info.quantity
         shortfall = max(0, needed - available)
-        urgency: Urgency = info["urgency"]  # type: ignore[assignment]
-        name = str(info["name"])
-        related = sorted(set(info["jobs"]))  # type: ignore[arg-type]
+        urgency = info.urgency
+        name = info.name
+        related = sorted(info.jobs)
 
         # Stage whatever is actually on the truck
         if available > 0:
@@ -194,7 +190,7 @@ def build_pre_departure_checklist(
                 )
             )
 
-        # Reorder when below reorder point OR SKU not stocked at all
+        # Reorder when at or below reorder point OR SKU not stocked at all
         if on_hand is None:
             reorder.append(
                 ChecklistItem(
@@ -228,18 +224,13 @@ def build_pre_departure_checklist(
     reorder.sort(key=lambda i: _urgency_rank(i.urgency))
 
     total_required = len(demand)
-    ready_skus = 0
-    for sku, info in demand.items():
-        available = stock_index[sku].quantity if sku in stock_index else 0
-        if int(info["needed"]) <= available:  # type: ignore[arg-type]
-            ready_skus += 1
-
+    ready_skus = total_required - len(missing)
     score = (ready_skus / total_required) if total_required > 0 else 1.0
 
     if not missing:
         summary = (
             f"All {total_required} part types are on the truck. "
-            f"Stage the list and roll."
+            "Stage the list and roll."
         )
     else:
         summary = (

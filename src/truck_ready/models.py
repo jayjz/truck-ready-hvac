@@ -41,13 +41,13 @@ class InventoryItem(BaseModel):
     name: Annotated[str, Field(min_length=1)]
     quantity: Annotated[int, Field(ge=0)]
     reorder_point: Annotated[int, Field(ge=0, default=5)]
-    unit_cost: Annotated[float, Field(ge=0.0, default=0.0)]
+    unit_cost: Annotated[float, Field(ge=0.0, allow_inf_nan=False, default=0.0)]
     category: Annotated[str, Field(default="general")]
 
-    @field_validator("sku")
+    @field_validator("sku", mode="before")
     @classmethod
-    def normalize_sku(cls, value: str) -> str:
-        return value.strip().upper()
+    def normalize_sku(cls, value: object) -> object:
+        return value.strip().upper() if isinstance(value, str) else value
 
 
 class RequiredPart(BaseModel):
@@ -58,10 +58,10 @@ class RequiredPart(BaseModel):
     quantity_needed: Annotated[int, Field(ge=1, default=1)]
     urgency: Urgency = Urgency.MEDIUM
 
-    @field_validator("sku")
+    @field_validator("sku", mode="before")
     @classmethod
-    def normalize_sku(cls, value: str) -> str:
-        return value.strip().upper()
+    def normalize_sku(cls, value: object) -> object:
+        return value.strip().upper() if isinstance(value, str) else value
 
 
 class Job(BaseModel):
@@ -70,15 +70,15 @@ class Job(BaseModel):
     job_id: Annotated[str, Field(min_length=1)]
     job_type: Annotated[str, Field(min_length=1)]
     customer_name: Annotated[str, Field(min_length=1)]
-    scheduled_date: str
+    scheduled_date: Annotated[str, Field(min_length=1)]
     required_parts: list[RequiredPart] = Field(default_factory=list)
     assigned_tech: str | None = None
     notes: str = ""
 
-    @field_validator("job_id")
+    @field_validator("job_id", mode="before")
     @classmethod
-    def normalize_job_id(cls, value: str) -> str:
-        return value.strip().upper()
+    def normalize_job_id(cls, value: object) -> object:
+        return value.strip().upper() if isinstance(value, str) else value
 
 
 class PartAvailability(BaseModel):

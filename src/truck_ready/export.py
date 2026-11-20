@@ -12,7 +12,7 @@ from pathlib import Path
 from truck_ready.models import PreDepartureChecklist
 
 
-def checklist_to_dict(checklist: PreDepartureChecklist) -> dict:
+def checklist_to_dict(checklist: PreDepartureChecklist) -> dict[str, object]:
     """Serialize checklist to a plain dict suitable for JSON."""
     return checklist.model_dump(mode="json")
 
@@ -24,8 +24,7 @@ def export_checklist_json(
     """Write the checklist to a JSON file and return the path."""
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    payload = checklist_to_dict(checklist)
-    target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    target.write_text(checklist_to_json_string(checklist), encoding="utf-8")
     return target
 
 

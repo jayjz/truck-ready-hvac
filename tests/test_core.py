@@ -180,3 +180,13 @@ def test_default_parts_for_common_types() -> None:
     assert any(p.sku.startswith("CAP-") for p in repair)
     assert any(p.sku == "LINESET-50" for p in install)
     assert any("FILTER" in p.sku for p in maint)
+
+
+def test_stock_index_aggregates_duplicate_skus_without_mutating_input() -> None:
+    first = InventoryItem(sku="cap-1", name="Cap", quantity=1)
+    second = InventoryItem(sku="CAP-1", name="Cap", quantity=2)
+    stock = build_stock_index([first, second])
+    assert list(stock) == ["CAP-1"]
+    assert stock["CAP-1"].quantity == 3
+    assert first.quantity == 1
+    assert second.quantity == 2
