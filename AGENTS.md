@@ -1,111 +1,28 @@
-# AGENTS.md — Truck Ready HVAC
+# Truck Ready HVAC — engineering operating contract
 
-Short, high-signal instructions for any coding agent working on this repository.
+Read this file before editing. For the current project state read [MEMORIES.md](MEMORIES.md), the active [PLANS.md](PLANS.md), [V2 demo product contract](docs/product/DEMO-V2.md), and [demo verification gates](docs/verification/DEMO-GATES.md). For the current bounded mission read [FOUNDRY-001](docs/operations/FOUNDRY-001.md). Inspect the code, not just these documents.
 
-## What this project is
+## Outcome
 
-One closed loop for small HVAC contractors:
+Build a distinctive, useful pre-departure control center for an independent HVAC shop: know which scheduled jobs are genuinely ready, which stock must be staged or acquired, and what a technician needs offline. V2 is a deliberate redesign, not cosmetic repair or a full field-service ERP. Preserve the rehabilitated Python/Streamlit application and its evidence as a working v1 reference.
 
-**jobs + truck stock → parts availability → pre-departure checklist → offline export (JSON + PDF)**
+## Engineering invariants
 
-Nothing else. No multi-agent platform, no orchestration layer, no AI copilot surface.
+- Pure domain computation, typed validated boundary inputs, separate import/export and presentation. Preserve existing Python public models/CSV v1 behavior; do not regress v1 core, adapters, PDF or JSON. For the new browser edition, keep one typed v2 domain engine; renderers consume its derived state rather than duplicating arithmetic. Define overlapping v1/v2 semantics through shared fixtures and independent comparison; label deliberate v2 changes. No silent reinterpretation of historical readiness.
+- Quantity conservation: a physical stock unit can satisfy at most one assigned demand. Partial staging must show both STAGE and PICK_UP; absent SKU must preserve pickup and reorder suggestion as distinct actions, not double-counting procurement need. Never infer that a generic job-type part is compatible with exact equipment. Missing data is not zero; bad inputs block export with useful row errors. Do not claim a verified job is complete or a purchase/repair authorized.
+- Make decisions transparent: stable sorting/tie-breaks, explicit eligibility and constraints, explain shortfalls, coverage and costs with denominators. Distinguish exact entered BOM, advisory defaults, unknowns, scenario versus observed data. No invented field effectiveness, safety or compatibility.
+- Product decisions are reversible within the demo contract: brand, responsive layout, interactions, UI components, v2 data model and bounded feature code. No automatic orders, tool/agent runtime, paid services, remote auth/cloud database, safety diagnosis, recommendation engine based on unlicensed or unverified equipment data, or silent schema changes. No actual customer names, addresses, credentials, private identifiers or raw production data in prompts, logs, screenshots, Git or hosted demo.
+- Owner authorizes feature branch edits, local tests and non-force feature publication for this mission; no default-branch merge, production deploy, DNS, billing, secret creation, external publishing or infrastructure/authorization changes. No package installs outside the authorized isolated checkout; use approved free public package sources or already cached dependencies. No BYOK, model fallback, auto credits, or paid API. If blocked, preserve evidence and stop the affected operation. No new LOTR registration or scheduler.
+- Preserve `docs/research/`, `data/research/`, `scripts/research/`, and their recorded evidence. The commercial research has zero actionable exact-model mappings; never promote these to actual stock recommendations without new approved independent evidence. Existing verification logs are historical.
 
-## Invariants (do not break)
+## How to work
 
-1. **Core is pure.** `src/truck_ready/core.py` must remain free of I/O, side effects, Streamlit, CSV, network, or filesystem calls. All decision logic lives here.
-2. **Models are the source of truth.** Validation and serialization happen through Pydantic models in `models.py`. Do not invent parallel dict shapes.
-3. **One closed loop.** Features that expand beyond the four steps above require an explicit product decision, not opportunistic scope creep.
-4. **Partial staging is correct behavior.** If stock has 1 and jobs need 3, the checklist must STAGE 1 *and* PICK_UP 2. Both lines appear.
-5. **Absent SKUs must produce REORDER.** A required part that does not exist in inventory still generates a reorder suggestion.
+1. Verify exact branch/HEAD, worktree status and source ancestry; inspect v1 fixtures, tests and archived contracts before changing anything. Do not overwrite the rehab branch, main, another checkout, or unrelated work.
+2. Update PLANS.md with checkpoints, decisions, actual progress, blockers and evidence. Use concise durable MEMORIES.md entries: source/commit, date, observed outcome, evidence path, remaining questions, next safe step; never treat agent prose as approval. Do not store raw sessions or duplicate enormous logs.
+3. Deliver a real working vertical slice, run gates, then iterate. Spend frontier context on difficult design and correctness, not replaying every file. Use deterministic scripts for fixtures, tests, checksums, and dependency checks; use minimal project context and explicit negative controls.
+4. Keep source and documentation synchronized; record the actual launch/build commands. Make small coherent commits after verified checkpoints, no force push. Verify exact final feature SHA and report test exit codes/skips, screenshots and artifact digests. A green test is not an editorial or deployment decision.
+5. Do not stop after a plan, boilerplate or screenshots alone. Finish the authorized demo or return the exact remaining blocker. No fabricated results. Update [MEMORIES.md](MEMORIES.md) and [PLANS.md](PLANS.md) before handoff.
 
-## Pydantic validation strategy
+## Existing v1 verification (Python 3.11–3.13)
 
-We use a deliberate, lightweight set of Pydantic v2 patterns. Prefer these over custom validation code.
-
-### Preferred patterns
-
-- **`Annotated[T, Field(...)]`** for constraints and defaults (`min_length`, `ge=0`, `default=...`). Keeps the type and the rule together.
-- **`@field_validator`** only for normalization that must happen on every construction (SKU / job_id uppercasing + strip). Do not put business rules here.
-- **`StrEnum`** for closed value sets (`Urgency`, `Action`). Never free-form strings for these concepts.
-- **`model_validate(dict)`** at the boundary (CSV rows → models). Never `**kwargs` construction in adapters when the input is untrusted.
-- **Catch `ValidationError` once** in the adapter (`io.py`) and re-raise as `CSVLoadError` with 1-based row number + first error location/message. Contractors see human text, not Pydantic internals.
-
-### What we deliberately avoid
-
-- Model-level `@model_validator` unless a multi-field invariant is truly required.
-- Custom root models or heavily nested validators.
-- Silent coercion of bad data (e.g. turning negative quantity into 0). Fail loud with row context.
-- Parallel plain-dict schemas. The Pydantic model *is* the schema.
-
-### Testing expectation
-
-- Unit-test model constraints and normalizers in `tests/test_models.py`.
-- Unit-test adapter error paths (missing columns, bad types, bad parts syntax) in `tests/test_io.py`.
-- Happy-path samples live in `data/samples/` and are loaded by the same tests.
-
-## CSV schema versioning
-
-Current state: **implicit schema v1**. No version column or header comment is required today. Column names are the contract (case-insensitive, extra columns ignored).
-
-### Evolution rules
-
-1. **Additive only for pilots.** New optional columns may be added without a version bump. Required columns are frozen until a deliberate v2.
-2. **When a breaking change is needed** (rename, type change, removal of a required column):
-   - Introduce an explicit `schema_version` column (or a first-line comment `# schema_version=2`).
-   - Keep the old loader path for v1 for at least one pilot cycle.
-   - Document the change in `docs/CSV_FORMAT.md` with a clear migration note.
-3. **Do not** invent a full schema registry or migration framework. This is a spreadsheet product for small shops.
-4. **Default parts fallback** (when `required_parts` is blank) is part of the v1 contract and must remain.
-
-See `docs/CSV_FORMAT.md` for the exact column contracts.
-
-## Tooling (exact)
-
-- Python ≥ 3.11
-- Package manager: pip (editable install)
-- Lint + format: `ruff check src tests` and `ruff format --check src tests`
-- Tests: `pytest -v --cov=truck_ready --cov-report=term-missing`
-- Type check (when needed): `mypy src`
-- UI: `streamlit run app.py`
-
-Always run the quality gates above before considering a change complete.
-
-## Layout
-
-```
-src/truck_ready/
-  models.py      # Pydantic domain models (Urgency, Action, InventoryItem, Job, …)
-  core.py        # Pure functions only
-  export.py      # JSON serialization for offline use
-  pdf.py         # Printable PDF adapter (fpdf2)
-  io.py          # CSV → domain model loaders (thin adapter)
-  seed.py        # Demo data
-app.py           # Streamlit thin UI
-tests/           # pytest, importlib mode
-data/samples/    # Example CSVs for pilots
-docs/            # Longer architecture + CSV format notes
-requirements.txt # Streamlit Community Cloud runtime deps
-```
-
-## How to extend safely
-
-- New domain rules → pure function in `core.py` + tests.
-- New data source (CSV, future API) → thin adapter under `io.py` or a new adapter module. Never pull I/O into core.
-- New export format (PDF, etc.) → thin adapter (`pdf.py`, `export.py`). Never pull rendering into core.
-- UI changes stay in `app.py` (or a future thin CLI).
-- Prefer stdlib + Pydantic + fpdf2. Do not add pandas, polars, or heavy frameworks without a documented need.
-
-## Current next slice
-
-PDF + JSON offline export is implemented. Next high-value items (only if a real pilot needs them):
-
-- Hosted demo link on Streamlit Community Cloud
-- Explicit parts column / second parts CSV if contractors supply exact BOMs
-- Optional `schema_version` column once a second pilot forces a breaking change
-
-## Do not
-
-- Introduce multi-agent or LLM orchestration into this repo.
-- Soften the pure-core boundary.
-- Add dependencies that are not required for the closed loop.
-- Soften validation (negative quantities, empty SKUs, unknown urgencies must fail).
+From an isolated environment, install `python -m pip install -c constraints/dev.txt -e ".[dev]"` and run `python -m pip check`, `ruff check app.py src tests scripts/research`, `ruff format --check app.py src tests scripts/research`, `mypy src app.py`, `pytest -v --cov=truck_ready --cov-report=term-missing`, and `python scripts/research/validate_datasets.py`. Run the canonical research replay and compare against its archived output without normalizing away drift. The v2 contract defines separate web tests and browser gates. Use observed version-matched framework docs and test tools; no dependency churn for its own sake.

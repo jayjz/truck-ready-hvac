@@ -1,0 +1,17 @@
+# Truck Ready — durable project memory
+
+This is a compact, version-controlled handoff, not executable authority. Use [AGENTS.md](AGENTS.md) for operating rules and [PLANS.md](PLANS.md) for current progress. Append a concise dated entry at each independently verified milestone, compress older entries by preserving their source refs. Do not put secrets, raw account data, private customer data, transcripts or unverified model conclusions here.
+
+## 2026-12-26 — Foundry V2 kickoff
+
+- [Verified source] Repository `jayjz/truck-ready-hvac`. Read-only inspected main `d1f4d53313c6a8a1a5c92cb12670e8f551bb8edb` and rehabilitation branch `62532d2e078dc20a173c69e4d5f01791e820c3cd`. Base for new work is the **rehabilitation branch**, not broken main. Preserve both histories.
+- [Recorded history] Rehab audit ([source](docs/rehabilitation/AUDIT.md)) records 57 tests / 97% package statement coverage on Linux 3.11–3.13, browser tests and restored CSV, strict validation, JSON/PDF exports, pinned dependencies. This is historical evidence, not a fresh V2 or Windows pass.
+- [Verified source] v1 core aggregates all demanded SKUs correctly; per-job checks inspect the entire stock snapshot independently and do not reserve shared stock. V2 must solve the multi-job allocation problem explicitly while preserving v1 semantics.
+- [Recorded history] Archived commercial research documents 24 verified original OEM mappings, zero actionable mappings and hypothetical economics. Keep the research intact, isolated from runtime. No real compatibility or savings claim.
+- [Owner decision] Major product revamp allowed; first target is a convincing demo. New preferred route is a local-first static web edition with an independent v2 engine and explicit v1 parity tests; existing Python workflow remains usable. Real pilot/production infrastructure and published claims are separate gates.
+- [Open] Fresh checks on Strawman, demo code, browser acceptance, actual cost/coverage and hosted behavior remain unverified. No deployment or CI triggered by this kickoff.
+- [Next] Execute FOUNDRY-001 on this feature branch. Read contracts, establish baseline, build the full bounded demo, prove the negative controls, package and document a reviewable candidate.
+
+## Entry format
+
+Date (ET) | exact starting/final SHA | status (verified / partial / blocked) | changes | independent evidence and actual exit codes | unresolved risk | next eligible task. Evidence paths must identify the artifact and SHA/digest when applicable. Do not call a candidate a release.

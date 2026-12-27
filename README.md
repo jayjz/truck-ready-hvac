@@ -1,5 +1,7 @@
 # Truck Ready HVAC
 
+> **Foundry V2 demo kickoff (2026-12-26):** current implementation remains the rehabilitated v1 below. The new browser-first edition is a proposed bounded product revamp, not implemented or deployed by this documentation commit. Start with [AGENTS.md](AGENTS.md), [MEMORIES.md](MEMORIES.md), [PLANS.md](PLANS.md), and [the V2 demo contract](docs/product/DEMO-V2.md). Replace this status only with verified implementation evidence. The historical commercial stocking research is not an actionable equipment catalog.
+
 Truck Ready turns scheduled jobs and truck stock into a pre-departure checklist. It shows what to stage, what to pick up, and which required parts to reorder. Download the checklist as JSON or a printable PDF for use offline.
 
 ## Run locally

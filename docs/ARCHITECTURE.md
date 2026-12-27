@@ -1,5 +1,7 @@
 # Architecture
 
+> The architecture below describes the rehabilitated v1 runtime at the pinned base. The proposed **separate browser-first V2 demo** has its own [product and architecture contract](product/DEMO-V2.md) and [verification gates](verification/DEMO-GATES.md). Preserve v1; update with verified V2 implementation and explicitly document semantic differences before a candidate is called ready.
+
 Truck Ready compares one current stock snapshot with the parts needed for submitted jobs. It produces a checklist for staging, pickup, and reorder, then renders that same checklist as JSON and PDF.
 
 ```mermaid

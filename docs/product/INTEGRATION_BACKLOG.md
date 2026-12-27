@@ -1,5 +1,7 @@
 # Commercial MVP integration backlog
 
+> This is the commercial stocking-research follow-on backlog. It is not the current demo execution plan. The owner-authorized V2 product demo is scoped by [DEMO-V2](DEMO-V2.md) and [PLANS.md](../../PLANS.md); no exact-model stocking recommendation has been approved. Preserve the evidence and defer live recommendation/real-data integration gates.
+
 The existing app now completes the daily jobs-to-checklist workflow. The commercial recommendation workflow remains a product decision. Treat the [MVP specification](mvp-specification.md) and [execution plan](execution-plan.md) as the original proposal and research record.
 
 ## Retain, replace, and remove
