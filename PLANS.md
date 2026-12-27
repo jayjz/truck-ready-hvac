@@ -10,6 +10,8 @@
 
 2026-12-26 21:30 ET · Phase 1. New input and packet schema 3. Each day is a separate projection from source counts. Truck filtering follows shared shop allocation. SOURCE carries only unresolved units. Configured fleet membership required. npm test 9 passed, typecheck exit 0. Next file boundary.
 
+2026-12-26 21:40 ET · Phase 2. 5376717 domain checkpoint. Implemented guided browser parsing, assignment, review and explicit plan replacement. PDF.js 6.5.438 and zip.js 2.29.0 pinned. Fixed duplicate name deletion clearing valid truck rows, and bundled images and fonts to keep post-selection requests at zero. Browser 11/11 exit 0, including malformed, ambiguous and incomplete controls per format. Next portable package and final qualification.
+
 ## Historical plan
 
 Previous mission: [FOUNDRY-001](docs/operations/FOUNDRY-001.md). Target: locally runnable, deployable-but-not-deployed static demo. The product contract [DEMO-V2](docs/product/DEMO-V2.md) is normative for this mission. The [verification gates](docs/verification/DEMO-GATES.md) define evidence. Preserve previous research and the existing v1 runtime.

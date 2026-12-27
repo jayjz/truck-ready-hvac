@@ -1034,3 +1034,24 @@ input[type="checkbox"] {
 		padding: 4px 0;
 	}
 }
+.utilities button.startPlan {
+	color: var(--ink);
+	background: var(--yellow);
+	border-color: var(--yellow);
+}
+.utilities button.startPlan:hover {
+	background: #ffda62;
+}
+.scopes label {
+	min-width: 0;
+	max-width: 245px;
+}
+.scenario span {
+	overflow-wrap: anywhere;
+	min-width: 0;
+}
+@media (max-width: 700px) {
+	.scopes label {
+		max-width: 100%;
+	}
+}

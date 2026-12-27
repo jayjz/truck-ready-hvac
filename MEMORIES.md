@@ -39,3 +39,7 @@ Clean static build, 8 domain checks and all 3 browser cases passed. Synthetic ca
 ## 2026-12-26 21:30 ET | 2dc8f4ed9c124827e9f941c64f6161d955b3c08a | Customer Zero domain verified
 
 web/tests/domain.test.mjs 9/9 and typecheck exit 0. Selected day isolation, arbitrary fleet names, shop vs external demand and Python common quantities. Archived 001 retains the previous cross-day semantics. Next verify document onboarding.
+
+## 2026-12-26 21:40 ET | 5376717974d86fef749d12ee39acc7270b188994 | guided intake verified
+
+web/tests/customer.spec.mjs exercised four documents offline, eight vehicles, corrected site, reviewed counts and JSON across three sizes. Northwind first day 5/8 ready, 13 staged, 3 shop, 2 external. Next harden boundaries, test portable delivery and package.

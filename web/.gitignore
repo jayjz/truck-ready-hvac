@@ -2,3 +2,5 @@ node_modules/
 test-results/
 playwright-report/
 .browsers/
+!public/customer-zero/*.pdf
+!tests/controls/*.pdf

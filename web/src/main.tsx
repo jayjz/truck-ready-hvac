@@ -1,3 +1,4 @@
+import mark from "./mark.svg";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -14,6 +15,7 @@ import {
 import "@fontsource-variable/public-sans";
 import "@fontsource/barlow-condensed/700.css";
 import "./style.css";
+import { Setup } from "./intake/Setup.tsx";
 import { Board, Stock } from "./board.tsx";
 import { Departure } from "./departure.tsx";
 import { Edit, Modal, options, Upload, type Editor } from "./forms.tsx";
@@ -26,6 +28,7 @@ const today = (input: Input) =>
 	[...new Set(input.jobs.map((j) => j.date))].sort();
 const now = () => new Date().toISOString();
 function App() {
+	const [setup, start] = useState(false);
 	const [view, show] = useState(page);
 	const [base, replace] = useState(() => demo());
 	const [scenario, simulate] = useState<Input>();
@@ -63,23 +66,35 @@ function App() {
 	function reset(data: Input) {
 		window.scrollTo(0, 0);
 		bump((n) => n + 1);
+		start(false);
 		replace(data);
 		simulate(undefined);
 		filter({ date: today(data)[0] ?? "", truck: "All trucks" });
 		clear();
 		location.hash = "dispatch";
 	}
+	if (setup)
+		return (
+			<Setup
+				save={reset}
+				close={() => start(false)}
+				legacy={() => {
+					start(false);
+					open("upload");
+				}}
+			/>
+		);
 	const sample = base.source === "Fictional demo";
 	return (
 		<>
 			<header>
 				<div className="wrap">
 					<a className="brand" href="#dispatch">
-						<img src="./mark.svg" alt="" />
+						<img src={mark} alt="" />
 						<span>
 							TRUCK READY
 							<small>
-								by JaySystems<span> · {sample ? "Demo" : "CSV"}</span>
+								by JaySystems<span> · {sample ? "Demo" : "Local"}</span>
 							</small>
 						</span>
 					</a>
@@ -109,9 +124,16 @@ function App() {
 							<RotateCcw />
 							<span>Reset</span>
 						</button>
-						<button type="button" onClick={() => open("upload")}>
+						<button
+							type="button"
+							className="startPlan"
+							onClick={() => {
+								start(true);
+								window.scrollTo(0, 0);
+							}}
+						>
 							<UploadIcon />
-							Import CSV
+							New plan
 						</button>
 					</div>
 				</div>
@@ -247,8 +269,9 @@ function App() {
 					/>
 				)}
 				<footer>
-					Truck Ready by JaySystems · {input.source} · Session only. Reload or
-					change depot to discard edits.
+					Truck Ready by JaySystems · {input.source} · Each day uses the same
+					starting counts independently. Recount before another departure.
+					Session only. Reload or change depot to discard edits.
 				</footer>
 			</main>
 			{editor && (

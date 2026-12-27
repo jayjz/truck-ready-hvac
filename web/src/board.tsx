@@ -1,3 +1,4 @@
+import van from "./van.svg";
 import { useState } from "react";
 import {
 	Check,
@@ -98,7 +99,7 @@ function Detail({ job, plan, edit }: { job: Result; plan: Plan; edit: Open }) {
 					</span>
 					<span>{job.tech}</span>
 				</div>
-				<img src="./van.svg" alt="" />
+				<img src={van} alt="" />
 			</div>
 			<div className="detailBody">
 				<div className="row">

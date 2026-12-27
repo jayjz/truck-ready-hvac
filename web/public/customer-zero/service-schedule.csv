@@ -1,0 +1,9 @@
+﻿Work order,Site,Service,Service date,Start time,Assigned truck,Tech,SKU,Qty,Priority
+NW-101,Café West,Filter replacement,2026-12-28,07:30,Van 01,Crew 1,FLT-20,2,Medium
+NW-102,Oak Studio,Filter replacement,2026-12-28,08:30,Van 02,Crew 2,FLT-20,2,Medium
+NW-103,Prairie Bay,Filter replacement,2026-12-28,09:30,Van 03,Crew 3,FLT-20,2,Medium
+NW-104,Elm Court,Filter replacement,2026-12-28,10:30,Van 04,Crew 4,FLT-20,2,Medium
+NW-105,Union Works,Filter replacement,2026-12-28,11:30,Van 05,Crew 5,FLT-20,2,Medium
+NW-106,Lake Point,Filter replacement,2026-12-28,12:30,Van 06,Crew 6,FLT-20,2,Medium
+NW-101,Café West,Filter replacement,2026-12-28,07:30,Van 01,Crew 1,DRN-4,1,High
+NW-109,Union Works,Coil service,2026-12-29,07:00,Van 02,Crew 2,FLT-20,2,Critical

@@ -150,7 +150,8 @@ for (const [width, height] of [
 				buffer: Buffer.from(body),
 			});
 		const start = async (i, j) => {
-			await btn("Import CSV").click();
+			await btn("New plan").click();
+			await btn("Use the original CSV v1 pair").click();
 			await file("Jobs CSV", j);
 			await file("Inventory CSV", i);
 			await choose("Jobs truck", "Truck 02");
