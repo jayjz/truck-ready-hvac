@@ -1,13 +1,10 @@
-"""Streamlit entry point for Truck Ready HVAC — redesigned UI.
-
-Thin presentation layer only. All domain logic lives in truck_ready.*
-Drop-in replacement for the original app.py — zero backend changes.
-"""
+"""Streamlit entry point for the pre-departure checklist."""
 
 from __future__ import annotations
 
+from html import escape
+
 import streamlit as st
-import hashlib
 
 from truck_ready.core import build_pre_departure_checklist, check_all_jobs
 from truck_ready.export import checklist_to_json_string
@@ -21,15 +18,13 @@ st.set_page_config(
     page_title="Truck Ready HVAC",
     page_icon="TR",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 # ── Custom CSS ─────────────────────────────────────────────────────────────────
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
-
     /* ── Root variables ── */
     :root {
         --bg-base:        #0d1117;
@@ -41,7 +36,7 @@ st.markdown(
 
         --text-primary:   #e6edf3;
         --text-secondary: #8b949e;
-        --text-muted:     #484f58;
+        --text-muted:     #8b949e;
 
         --accent-blue:    #1f6feb;
         --accent-blue-bg: #0d1f38;
@@ -67,8 +62,8 @@ st.markdown(
         --low:            #8b949e;
         --low-bg:         rgba(139,148,158,0.10);
 
-        --font-ui:   'IBM Plex Sans', sans-serif;
-        --font-mono: 'IBM Plex Mono', monospace;
+        --font-ui:   system-ui, sans-serif;
+        --font-mono: ui-monospace, monospace;
 
         --radius-sm: 4px;
         --radius-md: 8px;
@@ -83,10 +78,11 @@ st.markdown(
     }
 
     /* Hide Streamlit chrome */
-    #MainMenu, footer, header { visibility: hidden; }
-    .stDeployButton { display: none; }
+    #MainMenu, footer { visibility: hidden; }
+    [data-testid="stHeader"] { background: var(--bg-base); color: var(--text-primary); }
+    .stAppDeployButton { display: none; }
     .block-container {
-        padding: 1.5rem 2rem 3rem !important;
+        padding: 4rem 2rem 3rem !important;
         max-width: 1400px !important;
     }
 
@@ -524,12 +520,28 @@ st.markdown(
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-base); }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    @media (max-width: 600px) {
+        .block-container { padding: 3.5rem 1rem 2rem !important; }
+        .tr-header { flex-wrap: wrap; gap: 0.75rem; }
+        .tr-header-meta { text-align: left; }
+        .tr-readiness-bar { gap: 0.75rem; padding: 1rem; }
+        [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        [data-testid="stMetric"] { min-height: 0; padding: 0.65rem !important; }
+    }
+
+    .tr-item-body { min-width: 0; overflow-wrap: anywhere; }
+    .tr-sku, .tr-job-tag, .tr-job-card { overflow-wrap: anywhere; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
+
 
 def _urgency_badge(urgency: Urgency) -> str:
     cls = {
@@ -542,20 +554,22 @@ def _urgency_badge(urgency: Urgency) -> str:
 
 
 def _job_tags(jobs: list[str]) -> str:
-    return " ".join(f'<span class="tr-job-tag">{j}</span>' for j in jobs)
+    return " ".join(f'<span class="tr-job-tag">{escape(j)}</span>' for j in jobs)
 
 
 def _render_checklist_item(item: ChecklistItem, action_class: str) -> str:
     badge = _urgency_badge(item.urgency)
     tags = _job_tags(item.related_jobs)
-    note_html = f'<span class="tr-note">{item.notes}</span>' if item.notes else ""
+    note_html = (
+        f'<span class="tr-note">{escape(item.notes)}</span>' if item.notes else ""
+    )
     return f"""
     <div class="tr-item {action_class}">
         <div class="tr-item-checkbox"></div>
         <div class="tr-item-body">
             <div class="tr-item-top">
-                <span class="tr-sku">{item.sku}</span>
-                <span class="tr-name">{item.name}</span>
+                <span class="tr-sku">{escape(item.sku)}</span>
+                <span class="tr-name">{escape(item.name)}</span>
                 {badge}
             </div>
             <div class="tr-item-meta">
@@ -575,11 +589,9 @@ def _readiness_color(score: float) -> str:
         return "var(--orange)"
     return "var(--red)"
 
-def _hash_data(data) -> str:
-    """Generate a deterministic hash for Pydantic model lists."""
-    return hashlib.md5(str(data).encode("utf-8")).hexdigest()
 
 # ── Sidebar ─────────────────────────────────────────────────────────────────────
+inv_file = jobs_file = None
 with st.sidebar:
     st.markdown('<p class="sb-label">Data Source</p>', unsafe_allow_html=True)
     source = st.radio(
@@ -589,88 +601,73 @@ with st.sidebar:
         label_visibility="collapsed",
     )
 
-    jobs = None
-    inventory = None
-    load_error: str | None = None
-    inv_warnings: list[str] = []
-    job_warnings: list[str] = []
-
-    if source == "Demo Company":
-        if st.button("Reload Demo Data", use_container_width=True):
-            st.session_state.pop("checklist", None)
-            st.session_state.pop("_jobs_hash", None)
-            st.session_state.pop("_inv_hash", None)
-        jobs = demo_jobs()
-        inventory = demo_inventory()
-    else:
-        st.markdown(
-            '<p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">'
-            "Upload two CSVs — see docs/CSV_FORMAT.md for column specs.</p>",
-            unsafe_allow_html=True,
+    if source == "Upload CSVs":
+        st.caption("Use the CSV templates below to prepare your files.")
+        inv_file = st.file_uploader(
+            "Inventory CSV", type=["csv"], key="inv_up", max_upload_size=10
         )
-        inv_file = st.file_uploader("Inventory CSV", type=["csv"], key="inv_up")
-        jobs_file = st.file_uploader("Jobs CSV", type=["csv"], key="jobs_up")
-
-        if inv_file is not None and jobs_file is not None:
-            try:
-                inventory, inv_warnings = load_inventory_csv(inv_file)
-                jobs, job_warnings = load_jobs_csv(jobs_file)
-            except CSVLoadError as exc:
-                load_error = str(exc)
-        elif inv_file is not None or jobs_file is not None:
-            st.info("Upload both files to generate a checklist.")
-
-        # --- NEW: CSV Template Downloads ---
+        jobs_file = st.file_uploader(
+            "Jobs CSV", type=["csv"], key="jobs_up", max_upload_size=10
+        )
         st.markdown('<p class="sb-label">Templates</p>', unsafe_allow_html=True)
         st.download_button(
             label="Download Inventory Template",
             data="sku,name,quantity,reorder_point,unit_cost,category\n",
             file_name="inventory_template.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
+            on_click="ignore",
         )
         st.download_button(
             label="Download Jobs Template",
             data="job_id,job_type,customer_name,scheduled_date,assigned_tech,notes,required_parts\n",
             file_name="jobs_template.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
+            on_click="ignore",
         )
 
-    # Fallback so UI is never empty
-    if jobs is None or inventory is None:
-        jobs = demo_jobs()
-        inventory = demo_inventory()
+if source == "Demo Company":
+    jobs = demo_jobs()
+    inventory = demo_inventory()
+else:
+    if inv_file is None or jobs_file is None:
+        st.info("Upload both files to generate a checklist.")
+        st.stop()
+    try:
+        inv_file.seek(0)
+        jobs_file.seek(0)
+        inventory, inv_warnings = load_inventory_csv(inv_file)
+        jobs, job_warnings = load_jobs_csv(jobs_file)
+    except CSVLoadError as exc:
+        st.error(f"CSV load error: {exc}")
+        st.stop()
+    if inv_warnings or job_warnings:
+        st.error("Correct invalid CSV rows and upload the files again.")
+        for label, warnings in (
+            ("Inventory", inv_warnings),
+            ("Jobs", job_warnings),
+        ):
+            for warning in warnings[:5]:
+                st.warning(f"{label} · {warning}")
+            if len(warnings) > 5:
+                st.warning(f"{label} has {len(warnings) - 5} more invalid rows.")
+        st.stop()
+    if not jobs:
+        st.info("Add at least one job to generate a checklist.")
+        st.stop()
+    if not inventory:
+        st.warning("Inventory is empty. All required parts will need to be picked up.")
 
-    # --- UPDATED: Deterministic Hashing ---
-    current_jobs_hash = _hash_data(jobs)
-    current_inv_hash = _hash_data(inventory)
+checklist = build_pre_departure_checklist(
+    jobs, inventory, tech_id="TCH-01" if source == "Demo Company" else None
+)
 
-    # Build or reuse cached checklist using content hashes instead of id()
-    if (
-        "checklist" not in st.session_state
-        or st.session_state.get("_jobs_hash") != current_jobs_hash
-        or st.session_state.get("_inv_hash") != current_inv_hash
-    ):
-        checklist = build_pre_departure_checklist(
-            jobs=jobs,
-            inventory=inventory,
-            tech_id="TCH-01",
-        )
-        st.session_state["checklist"] = checklist
-        st.session_state["_jobs_hash"] = current_jobs_hash
-        st.session_state["_inv_hash"] = current_inv_hash
-        st.session_state["_jobs_obj"] = jobs
-        st.session_state["_inv_obj"] = inventory
-
-    checklist = st.session_state["checklist"]
-    _jobs_for_sidebar = st.session_state.get("_jobs_obj", jobs)
-    _inv_for_sidebar = st.session_state.get("_inv_obj", inventory)
-
+with st.sidebar:
     # Per-job breakdown
     st.markdown('<p class="sb-label">Jobs Today</p>', unsafe_allow_html=True)
-    job_results = check_all_jobs(_jobs_for_sidebar, _inv_for_sidebar)
-    for job, result in zip(_jobs_for_sidebar, job_results):
+    job_results = check_all_jobs(jobs, inventory)
+    for job, result in zip(jobs, job_results, strict=True):
         score_pct = result.availability_score
         if score_pct >= 0.8:
             score_cls = "score-ready"
@@ -681,7 +678,7 @@ with st.sidebar:
 
         jtype_display = job.job_type.replace("_", " ")
         tech_html = (
-            f'<span class="jtech">{job.assigned_tech}</span>'
+            f'<span class="jtech">{escape(job.assigned_tech)}</span>'
             if job.assigned_tech
             else ""
         )
@@ -689,9 +686,9 @@ with st.sidebar:
             f"""
             <div class="tr-job-card">
                 <span class="tr-job-score {score_cls}">{score_pct:.0%}</span>
-                <div class="jid">{job.job_id}</div>
-                <div class="jname">{job.customer_name}</div>
-                <div class="jtype">{jtype_display}</div>
+                <div class="jid">{escape(job.job_id)}</div>
+                <div class="jname">{escape(job.customer_name)}</div>
+                <div class="jtype">{escape(jtype_display)}</div>
                 {tech_html}
             </div>
             """,
@@ -709,18 +706,6 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-# ── Error gate ──────────────────────────────────────────────────────────────────
-if load_error:
-    st.error(f"CSV load error: {load_error}")
-    st.stop()
-
-# ── Warning gate ────────────────────────────────────────────────────────────────
-all_warnings = inv_warnings + job_warnings
-if all_warnings:
-    with st.expander("⚠️ Some rows were skipped due to formatting errors", expanded=True):
-        for w in all_warnings:
-            st.warning(w)
-
 # ── Page header ─────────────────────────────────────────────────────────────────
 generated_ts = checklist.generated_at.strftime("%Y-%m-%d %H:%M UTC")
 tech_display = checklist.tech_id or "Unassigned"
@@ -736,8 +721,8 @@ st.markdown(
             </div>
         </div>
         <div class="tr-header-meta">
-            <div class="ts">{generated_ts}</div>
-            <div class="tech-badge">Tech: {tech_display}</div>
+            <div class="ts">{source} · {generated_ts}</div>
+            <div class="tech-badge">Tech: {escape(tech_display)}</div>
         </div>
     </div>
     """,
@@ -748,7 +733,7 @@ st.markdown(
 # ── Readiness banner ─────────────────────────────────────────────────────────────
 score = checklist.overall_readiness_score
 score_color = _readiness_color(score)
-score_pct_int = int(score * 100)
+score_pct_int = round(score * 100)
 
 st.markdown(
     f"""
@@ -762,7 +747,7 @@ st.markdown(
             <div class="tr-progress-track">
                 <div class="tr-progress-fill" style="width:{score_pct_int}%;background:{score_color};"></div>
             </div>
-            <div class="tr-summary-text">{checklist.summary}</div>
+            <div class="tr-summary-text">{escape(checklist.summary)}</div>
         </div>
     </div>
     """,
@@ -883,7 +868,8 @@ with tab_export:
             data=json_payload,
             file_name="truck_ready_checklist.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
+            on_click="ignore",
         )
 
     with col_pdf:
@@ -901,7 +887,8 @@ with tab_export:
             data=pdf_bytes,
             file_name="truck_ready_checklist.pdf",
             mime="application/pdf",
-            use_container_width=True,
+            width="stretch",
+            on_click="ignore",
         )
 
     st.markdown("<div style='margin-top:1.5rem;'></div>", unsafe_allow_html=True)

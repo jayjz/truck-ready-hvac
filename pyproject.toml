@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -25,7 +25,7 @@ classifiers = [
 ]
 dependencies = [
     "pydantic>=2.7",
-    "streamlit>=1.35",
+    "streamlit>=1.67,<2",
     "fpdf2>=2.8.0",
 ]
 
@@ -89,9 +89,4 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
-packages = ["truck_ready"]
 mypy_path = "src"
-
-[[tool.mypy.overrides]]
-module = ["streamlit.*", "fpdf.*"]
-ignore_missing_imports = true

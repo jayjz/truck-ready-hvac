@@ -1,0 +1,20 @@
+test_missing_provenance_and_part_number_mismatch_rejected (test_research.DatasetGateTests.test_missing_provenance_and_part_number_mismatch_rejected) ... ok
+test_partial_model_cannot_be_verified (test_research.DatasetGateTests.test_partial_model_cannot_be_verified) ... ok
+test_repository_evidence_tables_are_valid (test_research.DatasetGateTests.test_repository_evidence_tables_are_valid) ... ok
+test_retailer_cannot_replace_oem_mapping_evidence (test_research.DatasetGateTests.test_retailer_cannot_replace_oem_mapping_evidence) ... ok
+test_unresolved_or_original_only_rows_cannot_be_promoted (test_research.DatasetGateTests.test_unresolved_or_original_only_rows_cannot_be_promoted) ... ok
+test_access_and_cash_limit_change_choice (test_research.StockingEvidenceTests.test_access_and_cash_limit_change_choice) ... ok
+test_bad_inputs_and_real_data_cannot_enter_research_replay (test_research.StockingEvidenceTests.test_bad_inputs_and_real_data_cannot_enter_research_replay) ... ok
+test_no_demand_is_not_created_from_fifty_installations (test_research.StockingEvidenceTests.test_no_demand_is_not_created_from_fifty_installations) ... ok
+test_numeric_string_days_are_replayed_in_chronological_order (test_research.StockingEvidenceTests.test_numeric_string_days_are_replayed_in_chronological_order) ... ok
+test_reference_economics_and_capital_are_distinct (test_research.StockingEvidenceTests.test_reference_economics_and_capital_are_distinct) ... ok
+test_same_truck_cannot_reuse_one_spare_on_consecutive_days (test_research.StockingEvidenceTests.test_same_truck_cannot_reuse_one_spare_on_consecutive_days) ... ok
+test_sensitivities_include_all_four_classes (test_research.StockingEvidenceTests.test_sensitivities_include_all_four_classes) ... ok
+test_shop_depletion_during_lead_time (test_research.StockingEvidenceTests.test_shop_depletion_during_lead_time) ... ok
+test_uncovered_equipment_is_not_counted_as_served (test_research.StockingEvidenceTests.test_uncovered_equipment_is_not_counted_as_served) ... ok
+test_unknown_compatibility_or_missing_cost_evidence_excludes (test_research.StockingEvidenceTests.test_unknown_compatibility_or_missing_cost_evidence_excludes) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.015s
+
+OK

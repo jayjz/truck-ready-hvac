@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -12,26 +16,36 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install package + dev deps
+      - name: Install runtime and development dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          python -m pip install -c constraints/dev.txt -e ".[dev]"
+          python -m pip check
 
       - name: Ruff check
-        run: ruff check src tests
+        run: ruff check app.py src tests scripts/research
 
       - name: Ruff format check
-        run: ruff format --check src tests
+        run: ruff format --check app.py src tests scripts/research
+
+      - name: Mypy
+        run: mypy src app.py
 
       - name: Pytest
         run: pytest -v --cov=truck_ready --cov-report=term-missing
+
+      - name: Research data and reference replay
+        run: |
+          python scripts/research/validate_datasets.py
+          python scripts/research/stocking_scenario.py > "$RUNNER_TEMP/stocking-scenario.json"
+          cmp "$RUNNER_TEMP/stocking-scenario.json" docs/research/verification/scenario-results.json

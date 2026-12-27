@@ -1,0 +1,4 @@
+sku,name,quantity,reorder_point,unit_cost
+cap,Capacitor,1,1,12.50
+CAP,Capacitor,3,1,12.50
+FUSE,Fuse,1,0,2

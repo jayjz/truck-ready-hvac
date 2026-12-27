@@ -1,0 +1,3 @@
+job_id,job_type,customer_name,scheduled_date,required_parts
+B,Repair,Bay B,2026-12-28,cap:3:low;FUSE:1
+A,Repair,Bay A,2026-12-28,CAP:3:high;BELT:2

@@ -1,0 +1,305 @@
+.setup header .wrap {
+	gap: 22px;
+	padding-block: 12px;
+}
+.setup header button {
+	background: transparent;
+	border: 1px solid #78909c;
+	color: white;
+}
+.private,
+.local,
+.ok,
+.workspace li,
+.fileLine,
+.wizardNav {
+	display: flex;
+	gap: 9px;
+	align-items: center;
+}
+.private {
+	margin-left: auto;
+	color: #e0eaed;
+}
+.workspace {
+	max-width: 1090px;
+	margin: auto;
+	padding: 36px 30px 70px;
+}
+.workspace ol {
+	display: flex;
+	gap: 15px;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 28px;
+	max-width: 540px;
+}
+.workspace li {
+	flex: 1;
+	color: var(--muted);
+	font-weight: 650;
+}
+.workspace li:not(:last-child)::after {
+	content: "";
+	height: 1px;
+	flex: 1;
+	background: #bdcbd1;
+}
+.workspace li span {
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	width: 29px;
+	height: 29px;
+	background: #e0e7eb;
+}
+.workspace .active span {
+	color: var(--ink);
+	background: var(--yellow);
+}
+.workspace .intro {
+	margin: 10px 0 24px;
+	font-size: 15px;
+}
+.documents,
+.reviewGrid {
+	display: grid;
+	grid-template-columns: 1.65fr 1fr;
+	gap: 20px;
+	align-items: start;
+}
+.workspace .sheet {
+	padding: 24px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.workspace h3 {
+	margin: 20px 0 4px;
+	font-size: 15px;
+}
+.workspace p {
+	line-height: 1.55;
+	font-size: 14px;
+}
+.workspace aside p,
+.rowEditor p,
+.workspace .local {
+	margin: 9px 0 16px;
+}
+.workspace aside .quiet {
+	padding: 0;
+}
+.workspace .drop {
+	cursor: pointer;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 9px;
+	min-height: 280px;
+	background: #f6f9fa;
+	border: 2px dashed #9eafb9;
+	border-radius: 9px;
+	color: var(--muted);
+}
+.drop > svg {
+	color: #435e70;
+	width: 42px;
+	height: 42px;
+	stroke-width: 1.45;
+}
+.drop strong {
+	font-size: 19px;
+	letter-spacing: -0.6px;
+	color: var(--ink);
+}
+.drop .primary {
+	margin-top: 12px;
+}
+.drop input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+}
+.drop:focus-within {
+	outline: 3px solid #1676c7;
+}
+.fileLine {
+	padding: 13px 0;
+	border-bottom: 1px solid var(--line);
+}
+.fileLine div {
+	flex: 1;
+	min-width: 0;
+}
+.workspace .local {
+	font-size: 13px;
+	margin: 16px 0;
+}
+.wizardNav {
+	margin-top: 22px;
+}
+.wizardNav .primary {
+	margin-left: auto;
+}
+button:disabled {
+	opacity: 0.58;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+.workspace label:not(.drop, .inline) {
+	display: grid;
+	gap: 6px;
+	font-weight: 630;
+	font-size: 13px;
+	min-width: 0;
+}
+.workspace input,
+.workspace select {
+	width: 100%;
+	font-weight: 450;
+	min-width: 0;
+}
+.workspace label.inline input {
+	width: 20px;
+}
+.documents label:not(.drop) {
+	margin-bottom: 20px;
+}
+.fleetList,
+.fieldGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin: 18px 0;
+}
+.fleetList .row {
+	gap: 2px;
+}
+.ok,
+.workspace .ok {
+	color: var(--green);
+}
+.workspace [role="alert"] {
+	font-size: 13px;
+	margin: 9px 0;
+}
+.reviewGrid {
+	grid-template-columns: 1fr 2.1fr;
+}
+.workspace .register {
+	padding: 0;
+}
+.register > .row {
+	padding: 14px 16px;
+}
+.rowList {
+	max-height: 475px;
+	overflow: auto;
+}
+.rowList button {
+	width: 100%;
+	padding: 12px 16px;
+	text-align: left;
+	justify-content: space-between;
+	border: 0;
+	border-top: 1px solid var(--line);
+	border-radius: 0;
+}
+.rowList button > span:first-child {
+	min-width: 0;
+}
+.rowList small {
+	font-weight: 430;
+}
+.rowList button:focus-visible {
+	outline-offset: -3px;
+}
+.rowList button[aria-pressed="true"] {
+	background: #fff7df;
+	box-shadow: inset 4px 0 var(--yellow);
+}
+.rowEditor {
+	scroll-margin: 12px;
+}
+.rowEditor .quiet {
+	margin-top: 13px;
+}
+.confirmation {
+	margin-top: 18px;
+	display: grid;
+	gap: 11px;
+}
+@media (max-width: 760px) {
+	.workspace {
+		padding: 20px 14px 44px;
+	}
+	.workspace .intro {
+		font-size: 14px;
+		margin-bottom: 16px;
+	}
+	.workspace ol,
+	.workspace li {
+		gap: 5px;
+		font-size: 12px;
+	}
+	.workspace ol {
+		margin-bottom: 21px;
+	}
+	.workspace li span {
+		width: 23px;
+		height: 23px;
+	}
+	.workspace li:last-child {
+		flex: 0;
+	}
+	.workspace .sheet {
+		padding: 16px;
+	}
+	.documents,
+	.reviewGrid {
+		grid-template-columns: 100%;
+		gap: 12px;
+	}
+	.workspace .register {
+		padding: 0;
+	}
+	.rowList {
+		max-height: 155px;
+	}
+	.workspace .drop {
+		min-height: 198px;
+		padding: 12px;
+		font-size: 13px;
+	}
+	.drop strong {
+		font-size: 16px;
+	}
+	.setup .private {
+		display: none;
+	}
+	.setup header .wrap {
+		justify-content: space-between;
+	}
+	.workspace .local {
+		align-items: start;
+	}
+	.workspace .fleetList {
+		grid-template-columns: 1fr;
+	}
+	.workspace input,
+	.workspace select {
+		font-size: 16px;
+	}
+	.fieldGrid {
+		gap: 10px;
+	}
+	.rowEditor .row button {
+		padding: 6px 10px;
+	}
+}

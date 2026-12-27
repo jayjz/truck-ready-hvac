@@ -1,0 +1,27 @@
+# FOUNDRY-001 — Truck Ready V2 demo build
+
+Prompt Magic six-field mission contract, compiled for an owner-selected interactive Astra engineering session. It does not grant LOTR admission or override any host/provider security gate. Current quota and account must be verified by the operator; included-only, no credits/overage/API fallback.
+
+<OBJECTIVE>
+Transform Truck Ready HVAC into JaySystems' next convincing product demo. Build the complete bounded pre-departure readiness/control-center experience specified in docs/product/DEMO-V2.md. Be ambitious with UX and workflows, conservative with truth and infrastructure. Deliver a working vertically integrated demo, not a roadmap, a CSS refresh or screenshot-only mock.
+</OBJECTIVE>
+
+<CONTEXT>
+Repository jayjz/truck-ready-hvac. Source baseline rehabilitation/repository-stabilization at 62532d2e078dc20a173c69e4d5f01791e820c3cd; main at d1f4d53313c6a8a1a5c92cb12670e8f551bb8edb is older and red. Work only in the new isolated Foundry feature branch prepared from rehabilitation. Read AGENTS.md, MEMORIES.md, PLANS.md, README.md, docs/product/DEMO-V2.md, docs/verification/DEMO-GATES.md, docs/ARCHITECTURE.md, docs/CSV_FORMAT.md, docs/rehabilitation/AUDIT.md and docs/product/INTEGRATION_BACKLOG.md. Inspect app.py, src/truck_ready/{models,core,io,export,pdf,seed}.py, data/samples/, tests/, pyproject.toml, constraints/ and .github/workflows/ci.yml. Only inspect research files necessary for the boundary; do not load all archived transcripts. Existing Python core, CSV v1 and exports work on recorded rehab evidence; per-job snapshot scores are not shared stock allocation. Preserve v1 and all archived evidence. The current demo is a new product edition: static React/TypeScript browser app in web/ (prefer Vite; document any smaller justified alternative). LOTR is an external coordination system, not a dependency. Project is not yet registered for LOTR engineering dispatch.
+</CONTEXT>
+
+<CONSTRAINTS>
+Exact revision pin, isolated workspace, no credentials/PII, no remote state, no paid API/credits/fallback, preserve main and rehabilitation, no force push, merge, deployment, DNS or infrastructure changes. No speculative ERP, AI runtime, real equipment compatibility or automatic purchasing. Do not start other providers or repeated model sessions. Use local deterministic tools for checks and dry evidence. No fake outputs, new assertions that bless old failures, fake users or assumed metrics. Existing product documents that are historical must stay historical; reconcile active Markdown as implementation changes. Stay within delegated feature scope, make reversible technical and design decisions, stop affected work on genuine blockers. Never bypass sandbox or authority. No external image fetch needed; use original locally bundled visuals/icons as appropriate. If a free package retrieval is required, use the established sandbox/approval path and pinned dependencies; do not install global tools or invent services.
+</CONSTRAINTS>
+
+<DELIVERABLE>
+First establish exact baseline and execute PLANS.md phases, update its checkpoints. Build the flagship demo (Today board, shared stock/demand allocation, edits/what-if, validation, stage checklist, JSON/print packet) with professional responsive desktop/mobile design and real interactions. Maintain v1, versioned domain contract, independent fixtures and tests. Deliver reproducible static build, local preview command, three actual viewport screenshots if tooling permits, concise demo walkthrough, final technical receipt, updated README, AGENTS.md when actual runtime scope changes, MEMORIES.md, PLANS.md and relevant architecture/CSV/verification docs. Commit scoped feature work; push only to the assigned feature branch non-force if owner-authorized and safe, verify remote SHA, do not trigger hosted CI without included capacity.
+</DELIVERABLE>
+
+<ACCEPTANCE>
+Use docs/verification/DEMO-GATES.md as the contract. All P0 local gates must pass: clean v1 and research preservation, deterministic multi-job/multi-truck quantities and v1 common-case parity, negative controls, valid CSV import/errors, accurate updated data and exports, usable dashboard and technician journeys at three viewports, clean web lint/typecheck/tests/build, actual local preview, no privacy/billing/authority violations. A 90-second demo can demonstrate real stock changes and outputs without login/network provider. Do not claim a field pilot, production readiness, commercial results or hosted subdomain. TECH_PASS/TECH_FAIL with exact final SHA and unresolved gates. 
+</ACCEPTANCE>
+
+<VERIFICATION>
+ESTABLISH → AUDIT → DESIGN → IMPLEMENT → FALSIFY → VERIFY → HANDOFF. Read source before changing, validate baseline and version, decompose in PLANS.md into bounded checkpoints, run independently specified tests (including failure cases), verify the exact final local feature revision, compare against historical evidence without borrowing prior passes, and report ordered commands/exit codes/coverage and screenshots/digests. Run actual browser interaction tests; apply visual fixes and rerun relevant suite. Keep the mission context small: only relevant docs and code, summarize progress in MEMORIES.md instead of replaying huge logs. Conclude with technical verdict, source/feature SHA, changed files, exact startup commands, tests/skips, demo path, owner decision needed, one next task. Continue independently until the acceptance gate passes or a real blocker prevents it. No new infrastructure merely to satisfy the prompt.
+</VERIFICATION>

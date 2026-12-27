@@ -1,0 +1,495 @@
+[
+  {
+    "id": "service-titan",
+    "name": "ServiceTitan",
+    "retrieved_on": "2026-11-20",
+    "features": {
+      "equipment_specific_stocking_recommendations": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes installed-model-driven stock selection. Ask for a live example."
+      },
+      "installed_base_intelligence": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-004"
+        ],
+        "notes": "Native property equipment records, spreadsheet import and age/warranty reporting."
+      },
+      "oem_parts_mapping": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-014"
+        ],
+        "notes": "Bluon integration describes compatible OEM parts; external product, not independently audited mappings."
+      },
+      "supplier_aware_procurement": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-003",
+          "COMP-014"
+        ],
+        "notes": "Native vendor/PO workflows; Bluon adds preferred-distributor part lookup."
+      },
+      "emergency_stockout_risk": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes after-hours stockout loss modeling."
+      },
+      "economic_stock_optimization": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes joint carrying-cost, downtime and stock-location optimization."
+      },
+      "inventory_replenishment": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-001",
+          "COMP-002",
+          "COMP-003"
+        ],
+        "notes": "Min/max stock templates and invoice-driven replenishment; older workflow pages explicitly redirect most users to updated processes."
+      }
+    },
+    "pricing": {
+      "public_numeric_price": null,
+      "basis": "Per technician; request quote",
+      "source_ids": [
+        "COMP-005"
+      ],
+      "limitations": "Inventory package, minimums, onboarding and Bluon subscription cost need written quote."
+    },
+    "integration_requirements": [
+      "Native inventory requires account configuration, inventory-tracked pricebook items, truck/warehouse and vendor setup.",
+      "Legacy setup documentation describes QuickBooks item matching; confirm updated workflow for the account.",
+      "Bluon for Business subscription plus ServiceTitan account; desktop and Field Mobile."
+    ],
+    "source_ids": [
+      "COMP-001",
+      "COMP-002",
+      "COMP-003",
+      "COMP-004",
+      "COMP-005",
+      "COMP-014"
+    ]
+  },
+  {
+    "id": "housecall-pro",
+    "name": "Housecall Pro",
+    "retrieved_on": "2026-11-20",
+    "features": {
+      "equipment_specific_stocking_recommendations": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes installed-model-driven stock selection. Ask for a live example."
+      },
+      "installed_base_intelligence": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-007"
+        ],
+        "notes": "Bluon equipment information can be saved in property profiles."
+      },
+      "oem_parts_mapping": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-007"
+        ],
+        "notes": "Bluon integration documents OEM BOM and replacements; mapping accuracy/serial coverage not independently audited."
+      },
+      "supplier_aware_procurement": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-006",
+          "COMP-007"
+        ],
+        "notes": "Ply RFQs and price shopping; HCP Bluon help explicitly excludes direct ordering at the described stage."
+      },
+      "emergency_stockout_risk": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes after-hours stockout loss modeling."
+      },
+      "economic_stock_optimization": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes joint carrying-cost, downtime and stock-location optimization."
+      },
+      "inventory_replenishment": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-006"
+        ],
+        "notes": "Ply integration provides truck/warehouse stock and replenishment; two active services required."
+      }
+    },
+    "pricing": {
+      "currency": "USD",
+      "as_of": "2026-11-20",
+      "plans": [
+        {
+          "name": "Essentials",
+          "users_included": 5,
+          "monthly_equivalent_billed_annually": 149,
+          "monthly_billing": 189
+        },
+        {
+          "name": "MAX",
+          "users_included": 8,
+          "monthly_equivalent_billed_annually": 299,
+          "monthly_billing": 329,
+          "extra_user_monthly": 35
+        }
+      ],
+      "source_ids": [
+        "COMP-008"
+      ],
+      "limitations": "Generic standard page, not a confirmed HVAC quote; tax, discounts, Ply and integration entitlements excluded."
+    },
+    "integration_requirements": [
+      "Ply connection requires active HCP and Ply accounts and authorization.",
+      "Bluon is HVAC-only; no separate Bluon account needed for HCP integration. Internet required. Confirm package eligibility."
+    ],
+    "source_ids": [
+      "COMP-006",
+      "COMP-007",
+      "COMP-008"
+    ]
+  },
+  {
+    "id": "fieldedge",
+    "name": "FieldEdge",
+    "retrieved_on": "2026-11-20",
+    "features": {
+      "equipment_specific_stocking_recommendations": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes installed-model-driven stock selection. Ask for a live example."
+      },
+      "installed_base_intelligence": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      },
+      "oem_parts_mapping": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      },
+      "supplier_aware_procurement": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-010",
+          "COMP-013"
+        ],
+        "notes": "Ply connected inventory/procurement available; confirm plan and supplier access."
+      },
+      "emergency_stockout_risk": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes after-hours stockout loss modeling."
+      },
+      "economic_stock_optimization": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes joint carrying-cost, downtime and stock-location optimization."
+      },
+      "inventory_replenishment": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-009",
+          "COMP-010"
+        ],
+        "notes": "Native replenishment/purchases listed; Ply integration synchronizes work orders and materials."
+      }
+    },
+    "pricing": {
+      "public_numeric_price": null,
+      "basis": "Request quote",
+      "source_ids": [
+        "COMP-009"
+      ],
+      "limitations": "Page contains expired May2024 promotion. Current entitlement and Ply fees need quote."
+    },
+    "integration_requirements": [
+      "Native Elite warehouse feature footnote requires QuickBooks Desktop Enterprise with Advanced Inventory.",
+      "Ply connection uses both accounts; material/catalog setup and FieldEdge activation required."
+    ],
+    "source_ids": [
+      "COMP-009",
+      "COMP-010",
+      "COMP-013"
+    ]
+  },
+  {
+    "id": "jobber",
+    "name": "Jobber",
+    "retrieved_on": "2026-11-20",
+    "features": {
+      "equipment_specific_stocking_recommendations": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes installed-model-driven stock selection. Ask for a live example."
+      },
+      "installed_base_intelligence": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      },
+      "oem_parts_mapping": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      },
+      "supplier_aware_procurement": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-012",
+          "COMP-013"
+        ],
+        "notes": "Ply adds procurement. POs do not sync directly to Jobber; reconciled PO links appear in job notes."
+      },
+      "emergency_stockout_risk": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes after-hours stockout loss modeling."
+      },
+      "economic_stock_optimization": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes joint carrying-cost, downtime and stock-location optimization."
+      },
+      "inventory_replenishment": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-012"
+        ],
+        "notes": "Ply integration syncs jobs/materials and kit stock deductions."
+      }
+    },
+    "pricing": {
+      "currency": "USD",
+      "as_of": "2026-11-20",
+      "plans": [
+        {
+          "name": "Connect",
+          "users_included": 5,
+          "monthly_equivalent_billed_annually": 149,
+          "monthly_no_commitment": 199
+        },
+        {
+          "name": "Connect",
+          "users_included": 15,
+          "monthly_equivalent_billed_annually": 299,
+          "monthly_no_commitment": 399
+        }
+      ],
+      "source_ids": [
+        "COMP-011"
+      ],
+      "limitations": "Other tiers and annual commitment paid monthly differ; tax/Ply excluded. Users include office staff, not only technicians. Additional-user rate not corroborated in the rechecked public page.",
+      "extra_user_monthly": null
+    },
+    "integration_requirements": [
+      "Authorized Jobber and Ply accounts; confirm eligible Jobber tier and Ply plan.",
+      "Published integration text conflicts on custom-field sync; verify actual behavior. Images/categories/services not synchronized."
+    ],
+    "source_ids": [
+      "COMP-011",
+      "COMP-012",
+      "COMP-013"
+    ]
+  },
+  {
+    "id": "ply",
+    "name": "Ply",
+    "retrieved_on": "2026-11-20",
+    "features": {
+      "equipment_specific_stocking_recommendations": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes installed-model-driven stock selection. Ask for a live example."
+      },
+      "installed_base_intelligence": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      },
+      "oem_parts_mapping": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      },
+      "supplier_aware_procurement": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-013"
+        ],
+        "notes": "Plus documents price/lead-time/reliability supplier selection, live catalogs and mixed RFQs."
+      },
+      "emergency_stockout_risk": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes after-hours stockout loss modeling."
+      },
+      "economic_stock_optimization": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes joint carrying-cost, downtime and stock-location optimization."
+      },
+      "inventory_replenishment": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-013"
+        ],
+        "notes": "Usage-based smart min/max, low-stock lists and stock-location tracking."
+      }
+    },
+    "pricing": {
+      "public_numeric_price": null,
+      "basis": "Quote by stock locations (trucks plus warehouses), unlimited users; monthly/annual terms",
+      "source_ids": [
+        "COMP-013"
+      ],
+      "limitations": "No public numeric amount; API add-on and Plus accounting/procurement scope affect total."
+    },
+    "integration_requirements": [
+      "Can manage inventory directly; FSM integrations included per pricing page.",
+      "Import catalog and configure locations/consumption discipline. Supplier integration/access must be confirmed."
+    ],
+    "source_ids": [
+      "COMP-013"
+    ]
+  },
+  {
+    "id": "bluon",
+    "name": "Bluon",
+    "retrieved_on": "2026-11-20",
+    "features": {
+      "equipment_specific_stocking_recommendations": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes installed-model-driven stock selection. Ask for a live example."
+      },
+      "installed_base_intelligence": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-014",
+          "COMP-015"
+        ],
+        "notes": "Markets model-based enrichment and asset records through FSM integrations."
+      },
+      "oem_parts_mapping": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-007",
+          "COMP-014",
+          "COMP-015"
+        ],
+        "notes": "Documents OEM manuals, BOMs and compatible replacements. Vendor claims are not an independent mapping audit."
+      },
+      "supplier_aware_procurement": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-014",
+          "COMP-007"
+        ],
+        "notes": "PartsConnect describes preferred-distributor part availability. HCP path has no direct ordering at documented stage."
+      },
+      "emergency_stockout_risk": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes after-hours stockout loss modeling."
+      },
+      "economic_stock_optimization": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes joint carrying-cost, downtime and stock-location optimization."
+      },
+      "inventory_replenishment": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      }
+    },
+    "pricing": {
+      "public_numeric_price": null,
+      "basis": "Business subscription/demo; HCP integration has different account requirements",
+      "source_ids": [
+        "COMP-014",
+        "COMP-007"
+      ],
+      "limitations": "No uniform price or entitlement established across integration paths."
+    },
+    "integration_requirements": [
+      "ServiceTitan path requires Bluon for Business plus ServiceTitan; embedded desktop/mobile.",
+      "HCP path uses HCP login without separate Bluon account; HVAC-only and internet required.",
+      "No license to redistribute Bluon data obtained."
+    ],
+    "source_ids": [
+      "COMP-007",
+      "COMP-014",
+      "COMP-015"
+    ]
+  },
+  {
+    "id": "xoi",
+    "name": "XOi",
+    "retrieved_on": "2026-11-20",
+    "features": {
+      "equipment_specific_stocking_recommendations": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes installed-model-driven stock selection. Ask for a live example."
+      },
+      "installed_base_intelligence": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      },
+      "oem_parts_mapping": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-016"
+        ],
+        "notes": "Historic release describes parts lookup through Bluon; exact OEM/serial coverage not established."
+      },
+      "supplier_aware_procurement": {
+        "status": "documented",
+        "source_ids": [
+          "COMP-016"
+        ],
+        "notes": "2023 release describes Bluon parts identification and ordering from local suppliers. Present availability needs confirmation."
+      },
+      "emergency_stockout_risk": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes after-hours stockout loss modeling."
+      },
+      "economic_stock_optimization": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "No inspected source establishes joint carrying-cost, downtime and stock-location optimization."
+      },
+      "inventory_replenishment": {
+        "status": "unresolved",
+        "source_ids": [],
+        "notes": "Not established by inspected sources."
+      }
+    },
+    "pricing": {
+      "public_numeric_price": null,
+      "basis": "Not established in inspected release",
+      "source_ids": [
+        "COMP-016"
+      ],
+      "limitations": "Historical announcement is not current pricing or all-account availability."
+    },
+    "integration_requirements": [
+      "XOi/Bluon workflow and present commercial access require vendor confirmation."
+    ],
+    "source_ids": [
+      "COMP-016"
+    ]
+  }
+]

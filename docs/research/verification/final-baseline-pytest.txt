@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/truck-ready-research-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/strawman3/Dev/truck-ready-hvac
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 18 items / 4 errors
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_core.py ______________________
+ImportError while importing test module '/home/strawman3/Dev/truck-ready-hvac/tests/test_core.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_core.py:5: in <module>
+    from truck_ready.core import (
+src/truck_ready/__init__.py:9: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+src/truck_ready/io.py:10: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+E   ImportError: cannot import name 'CSVLoadError' from partially initialized module 'truck_ready.io' (most likely due to a circular import) (/home/strawman3/Dev/truck-ready-hvac/src/truck_ready/io.py)
+____________________ ERROR collecting tests/test_export.py _____________________
+ImportError while importing test module '/home/strawman3/Dev/truck-ready-hvac/tests/test_export.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_export.py:9: in <module>
+    from truck_ready.export import (
+src/truck_ready/__init__.py:9: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+src/truck_ready/io.py:10: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+E   ImportError: cannot import name 'CSVLoadError' from partially initialized module 'truck_ready.io' (most likely due to a circular import) (/home/strawman3/Dev/truck-ready-hvac/src/truck_ready/io.py)
+______________________ ERROR collecting tests/test_io.py _______________________
+ImportError while importing test module '/home/strawman3/Dev/truck-ready-hvac/tests/test_io.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_io.py:10: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+src/truck_ready/__init__.py:9: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+src/truck_ready/io.py:10: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+E   ImportError: cannot import name 'CSVLoadError' from partially initialized module 'truck_ready.io' (most likely due to a circular import) (/home/strawman3/Dev/truck-ready-hvac/src/truck_ready/io.py)
+______________________ ERROR collecting tests/test_pdf.py ______________________
+ImportError while importing test module '/home/strawman3/Dev/truck-ready-hvac/tests/test_pdf.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_pdf.py:6: in <module>
+    from truck_ready.pdf import checklist_to_pdf_bytes
+src/truck_ready/__init__.py:9: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+src/truck_ready/io.py:10: in <module>
+    from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
+E   ImportError: cannot import name 'CSVLoadError' from partially initialized module 'truck_ready.io' (most likely due to a circular import) (/home/strawman3/Dev/truck-ready-hvac/src/truck_ready/io.py)
+=========================== short test summary info ============================
+ERROR tests/test_core.py
+ERROR tests/test_export.py
+ERROR tests/test_io.py
+ERROR tests/test_pdf.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 4 errors in 0.32s ===============================

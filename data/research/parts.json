@@ -1,0 +1,257 @@
+[
+  {
+    "id": "PART-PCBBF122S",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "control_board",
+    "oem_part_number": "PCBBF122S",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0130F00010",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "flame_sensor",
+    "oem_part_number": "0130F00010",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002",
+      "PART-001",
+      "PART-004"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0130F00008S",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "hot_surface_igniter",
+    "oem_part_number": "0130F00008S",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-20197312",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "pressure_switch",
+    "oem_part_number": "20197312",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0130F00002P",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "pressure_switch",
+    "oem_part_number": "0130F00002P",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-20162903",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "primary_limit_switch",
+    "oem_part_number": "20162903",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002",
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-10123535",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "manual_reset_limit_switch",
+    "oem_part_number": "10123535",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-10123533",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "manual_reset_limit_switch",
+    "oem_part_number": "10123533",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0151M00014",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "gas_valve",
+    "oem_part_number": "0151M00014",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-CAP125000370VAS",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "capacitor",
+    "oem_part_number": "CAP125000370VAS",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-B1141605",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "transformer",
+    "oem_part_number": "B1141605",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-002"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-PCBBF163",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "control_board",
+    "oem_part_number": "PCBBF163",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-PCBBF166",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "control_board",
+    "oem_part_number": "PCBBF166",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0130F00008",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "hot_surface_igniter",
+    "oem_part_number": "0130F00008",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0130F00442",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "pressure_switch",
+    "oem_part_number": "0130F00442",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-10123539",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "manual_reset_limit_switch",
+    "oem_part_number": "10123539",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0130F00038",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "primary_limit_switch",
+    "oem_part_number": "0130F00038",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "RP-G2346A p7 calls this LIMIT, PRIMARY, 120, LT BLUE (QTY2); do not relabel it as auxiliary based on position. Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0151M00037",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "gas_valve",
+    "oem_part_number": "0151M00037",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0130M00140",
+    "manufacturer": "Goodman Manufacturing Company, L.P.",
+    "brand": "Goodman",
+    "category": "transformer",
+    "oem_part_number": "0130M00140",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-001"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-PCBKF105",
+    "manufacturer": "Daikin Manufacturing Company, L.P.",
+    "brand": "Daikin",
+    "category": "control_board",
+    "oem_part_number": "PCBKF105",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-004"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  },
+  {
+    "id": "PART-0151M00027",
+    "manufacturer": "Daikin Manufacturing Company, L.P.",
+    "brand": "Daikin",
+    "category": "gas_valve",
+    "oem_part_number": "0151M00027",
+    "approved_replacement_number": null,
+    "source_ids": [
+      "PART-004"
+    ],
+    "notes": "Original OEM number only; no current supersession chain verified. This record is not a stocking or installation authorization."
+  }
+]

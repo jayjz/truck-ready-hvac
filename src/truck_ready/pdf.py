@@ -19,15 +19,18 @@ def _sanitize(text: str) -> str:
     punctuation and falls back to '?' for unsupported characters (like emojis)
     so the app never crashes from CSV input or backend data.
     """
-    if not text:
-        return ""
-    # Replace common typographical characters with ASCII equivalents
-    text = text.replace("—", "-").replace("–", "-")  # noqa: RUF001
-    text = text.replace("“", '"').replace("”", '"')  # noqa: RUF001
-    text = text.replace("‘", "'").replace("’", "'")  # noqa: RUF001
-    text = text.replace("…", "...")
-    # Catch-all for any remaining non-latin-1 characters
-    return text.encode("latin-1", "replace").decode("latin-1")
+    punctuation = str.maketrans(
+        {
+            "\u2014": "-",
+            "\u2013": "-",
+            "\u201c": '"',
+            "\u201d": '"',
+            "\u2018": "'",
+            "\u2019": "'",
+            "\u2026": "...",
+        }
+    )
+    return text.translate(punctuation).encode("latin-1", "replace").decode("latin-1")
 
 
 class ChecklistPDF(FPDF):

@@ -1,0 +1,168 @@
+RUF059 Unpacked variable `warnings` is never used
+  --> src/truck_ready/io.py:17:12
+   |
+16 | def test_load_inventory_from_sample_file() -> None:
+17 |     items, warnings = load_inventory_csv(SAMPLES / "inventory.csv")
+   |            ^^^^^^^^
+18 |     assert len(items) >= 4
+19 |     skus = {i.sku for i in items}
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+16 | def test_load_inventory_from_sample_file() -> None:
+   -     items, warnings = load_inventory_csv(SAMPLES / "inventory.csv")
+17 +     items, _warnings = load_inventory_csv(SAMPLES / "inventory.csv")
+18 |     assert len(items) >= 4
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF059 Unpacked variable `warnings` is never used
+  --> src/truck_ready/io.py:27:11
+   |
+26 | def test_load_jobs_from_sample_file() -> None:
+27 |     jobs, warnings = load_jobs_csv(SAMPLES / "jobs.csv")
+   |           ^^^^^^^^
+28 |     assert len(jobs) >= 2
+29 |     assert all(j.required_parts for j in jobs)
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+26 | def test_load_jobs_from_sample_file() -> None:
+   -     jobs, warnings = load_jobs_csv(SAMPLES / "jobs.csv")
+27 +     jobs, _warnings = load_jobs_csv(SAMPLES / "jobs.csv")
+28 |     assert len(jobs) >= 2
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF059 Unpacked variable `warnings` is never used
+  --> src/truck_ready/io.py:53:11
+   |
+51 |         "JOB-1,Emergency_Repair,Test Customer,2026-07-28,\n"
+52 |     )
+53 |     jobs, warnings = load_jobs_csv(raw)
+   |           ^^^^^^^^
+54 |     assert len(jobs) == 1
+55 |     assert any(p.sku.startswith("CAP-") for p in jobs[0].required_parts)
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+52 |     )
+   -     jobs, warnings = load_jobs_csv(raw)
+53 +     jobs, _warnings = load_jobs_csv(raw)
+54 |     assert len(jobs) == 1
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF059 Unpacked variable `warnings` is never used
+  --> src/truck_ready/io.py:64:11
+   |
+62 |         "LINESET-50:1:critical;PAD-CONC:1:high\n"
+63 |     )
+64 |     jobs, warnings = load_jobs_csv(raw)
+   |           ^^^^^^^^
+65 |     assert len(jobs) == 1
+66 |     parts = {p.sku: p for p in jobs[0].required_parts}
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+63 |     )
+   -     jobs, warnings = load_jobs_csv(raw)
+64 +     jobs, _warnings = load_jobs_csv(raw)
+65 |     assert len(jobs) == 1
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF100 [*] Unused `noqa` directive (unused: `RUF001`)
+  --> src/truck_ready/pdf.py:26:54
+   |
+24 |     # Replace common typographical characters with ASCII equivalents
+25 |     text = text.replace("—", "-").replace("–", "-")  # noqa: RUF001
+26 |     text = text.replace("“", '"').replace("”", '"')  # noqa: RUF001
+   |                                                      ^^^^^^^^^^^^^^
+27 |     text = text.replace("‘", "'").replace("’", "'")  # noqa: RUF001
+28 |     text = text.replace("…", "...")
+   |
+help: Remove unused `noqa` directive
+   |
+25 |     text = text.replace("—", "-").replace("–", "-")  # noqa: RUF001
+   -     text = text.replace("“", '"').replace("”", '"')  # noqa: RUF001
+26 +     text = text.replace("“", '"').replace("”", '"')
+27 |     text = text.replace("‘", "'").replace("’", "'")  # noqa: RUF001
+   |
+
+RUF059 Unpacked variable `warnings` is never used
+  --> tests/test_io.py:17:12
+   |
+16 | def test_load_inventory_from_sample_file() -> None:
+17 |     items, warnings = load_inventory_csv(SAMPLES / "inventory.csv")
+   |            ^^^^^^^^
+18 |     assert len(items) >= 4
+19 |     skus = {i.sku for i in items}
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+16 | def test_load_inventory_from_sample_file() -> None:
+   -     items, warnings = load_inventory_csv(SAMPLES / "inventory.csv")
+17 +     items, _warnings = load_inventory_csv(SAMPLES / "inventory.csv")
+18 |     assert len(items) >= 4
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF059 Unpacked variable `warnings` is never used
+  --> tests/test_io.py:27:11
+   |
+26 | def test_load_jobs_from_sample_file() -> None:
+27 |     jobs, warnings = load_jobs_csv(SAMPLES / "jobs.csv")
+   |           ^^^^^^^^
+28 |     assert len(jobs) >= 2
+29 |     assert all(j.required_parts for j in jobs)
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+26 | def test_load_jobs_from_sample_file() -> None:
+   -     jobs, warnings = load_jobs_csv(SAMPLES / "jobs.csv")
+27 +     jobs, _warnings = load_jobs_csv(SAMPLES / "jobs.csv")
+28 |     assert len(jobs) >= 2
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF059 Unpacked variable `warnings` is never used
+  --> tests/test_io.py:53:11
+   |
+51 |         "JOB-1,Emergency_Repair,Test Customer,2026-07-28,\n"
+52 |     )
+53 |     jobs, warnings = load_jobs_csv(raw)
+   |           ^^^^^^^^
+54 |     assert len(jobs) == 1
+55 |     assert any(p.sku.startswith("CAP-") for p in jobs[0].required_parts)
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+52 |     )
+   -     jobs, warnings = load_jobs_csv(raw)
+53 +     jobs, _warnings = load_jobs_csv(raw)
+54 |     assert len(jobs) == 1
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF059 Unpacked variable `warnings` is never used
+  --> tests/test_io.py:64:11
+   |
+62 |         "LINESET-50:1:critical;PAD-CONC:1:high\n"
+63 |     )
+64 |     jobs, warnings = load_jobs_csv(raw)
+   |           ^^^^^^^^
+65 |     assert len(jobs) == 1
+66 |     parts = {p.sku: p for p in jobs[0].required_parts}
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+63 |     )
+   -     jobs, warnings = load_jobs_csv(raw)
+64 +     jobs, _warnings = load_jobs_csv(raw)
+65 |     assert len(jobs) == 1
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 9 errors.
+[*] 1 fixable with `--fix` (8 unsafe fixes available with `--fix --unsafe-fixes`).

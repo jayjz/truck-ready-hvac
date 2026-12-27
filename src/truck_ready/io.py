@@ -1,80 +1,166 @@
-"""Tests for CSV → domain model loaders."""
+"""Translate contractor CSVs into validated domain models."""
 
 from __future__ import annotations
 
+import csv
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from io import StringIO
 from pathlib import Path
+from typing import Protocol, TypeVar
 
-import pytest
+from pydantic import ValidationError
 
-from truck_ready.io import CSVLoadError, load_inventory_csv, load_jobs_csv
-from truck_ready.models import Urgency
+from truck_ready.core import default_parts_for_job_type
+from truck_ready.models import InventoryItem, Job
 
-SAMPLES = Path(__file__).resolve().parents[1] / "data" / "samples"
-
-
-def test_load_inventory_from_sample_file() -> None:
-    items, warnings = load_inventory_csv(SAMPLES / "inventory.csv")
-    assert len(items) >= 4
-    skus = {i.sku for i in items}
-    assert "CAP-45-5" in skus
-    assert "LINESET-50" in skus
-    lineset = next(i for i in items if i.sku == "LINESET-50")
-    assert lineset.quantity == 0
+INVENTORY_COLUMNS = {"sku", "name", "quantity"}
+JOB_COLUMNS = {"job_id", "job_type", "customer_name", "scheduled_date"}
+Model = TypeVar("Model", InventoryItem, Job)
 
 
-def test_load_jobs_from_sample_file() -> None:
-    jobs, warnings = load_jobs_csv(SAMPLES / "jobs.csv")
-    assert len(jobs) >= 2
-    assert all(j.required_parts for j in jobs)
+class ReadableCSV(Protocol):
+    def read(self) -> str | bytes: ...
 
 
-def test_inventory_missing_required_column() -> None:
-    raw = StringIO("sku,name\nCAP-1,Cap\n")
-    # Missing columns is a structural failure, so it still crashes
-    with pytest.raises(CSVLoadError, match="missing required column"):
-        load_inventory_csv(raw)
+Source = str | Path | ReadableCSV
 
 
-def test_inventory_invalid_quantity() -> None:
-    raw = StringIO("sku,name,quantity\nCAP-1,Cap,-3\n")
-    # Our defensive parser now catches this and returns a warning
-    items, warnings = load_inventory_csv(raw)
-    assert len(items) == 0
-    assert len(warnings) == 1
-    assert "Invalid inventory data" in warnings[0]
+class CSVLoadError(Exception):
+    """A file or row error with context suitable for the upload screen."""
+
+    def __init__(self, message: str, *, row: int | None = None) -> None:
+        self.row = row
+        self.detail = message
+        super().__init__(f"Row {row}: {message}" if row is not None else message)
 
 
-def test_jobs_default_parts_when_column_empty() -> None:
-    raw = StringIO(
-        "job_id,job_type,customer_name,scheduled_date,required_parts\n"
-        "JOB-1,Emergency_Repair,Test Customer,2026-07-28,\n"
+@contextmanager
+def _text_lines(source: Source) -> Iterator[Iterator[str]]:
+    if isinstance(source, (str, Path)):
+        with Path(source).open(encoding="utf-8-sig", newline="") as stream:
+            yield iter(stream)
+    else:
+        content = source.read()
+        if isinstance(content, bytes):
+            content = content.decode("utf-8-sig")
+        with StringIO(content.removeprefix("\ufeff"), newline="") as stream:
+            yield iter(stream)
+
+
+def _validate_row(
+    parse: Callable[[dict[str, str]], Model],
+    data: dict[str, str],
+    label: str,
+    line: int,
+) -> Model:
+    try:
+        return parse(data)
+    except ValidationError as exc:
+        error = exc.errors()[0]
+        field = ".".join(str(part) for part in error["loc"])
+        raise CSVLoadError(
+            f"Invalid {label} data ({field}): {error['msg']}", row=line
+        ) from exc
+    except ValueError as exc:
+        raise CSVLoadError(str(exc), row=line) from exc
+
+
+def _load_csv(
+    source: Source,
+    required: set[str],
+    label: str,
+    parse: Callable[[dict[str, str]], Model],
+) -> tuple[list[Model], list[str]]:
+    records: list[Model] = []
+    warnings: list[str] = []
+    line = 1
+    try:
+        with _text_lines(source) as stream:
+            reader = csv.reader(stream, strict=True)
+            for header in reader:
+                if any(cell.strip() for cell in header):
+                    break
+            else:
+                return records, warnings
+
+            columns = [cell.strip().lower().replace(" ", "_") for cell in header]
+            named = [column for column in columns if column]
+            if len(named) != len(set(named)):
+                raise CSVLoadError(f"{label.title()} CSV has duplicate column names.")
+            missing = sorted(required - set(named))
+            if missing:
+                raise CSVLoadError(
+                    f"{label.title()} CSV is missing required column(s): "
+                    f"{', '.join(missing)}."
+                )
+
+            while True:
+                line = reader.line_num + 1
+                row = next(reader, None)
+                if row is None:
+                    break
+                if not row or (len(row) == 1 and not row[0].strip()):
+                    continue
+                if len(row) > len(columns):
+                    warnings.append(f"Row {line} skipped: more values than columns.")
+                    continue
+                data = {
+                    column: value
+                    for column, raw in zip(columns, row, strict=False)
+                    if column and (value := raw.strip())
+                }
+                try:
+                    records.append(_validate_row(parse, data, label, line))
+                except CSVLoadError as exc:
+                    warnings.append(f"Row {line} skipped: {exc.detail}")
+    except UnicodeDecodeError as exc:
+        raise CSVLoadError(f"{label.title()} CSV must be encoded as UTF-8.") from exc
+    except csv.Error as exc:
+        raise CSVLoadError(f"Malformed {label} CSV: {exc}", row=line) from exc
+    except OSError as exc:
+        raise CSVLoadError(
+            f"Unable to read {label} CSV: {exc.strerror or exc}"
+        ) from exc
+    return records, warnings
+
+
+def load_inventory_csv(source: Source) -> tuple[list[InventoryItem], list[str]]:
+    """Load inventory records and report skipped invalid rows."""
+    return _load_csv(
+        source, INVENTORY_COLUMNS, "inventory", InventoryItem.model_validate
     )
-    jobs, warnings = load_jobs_csv(raw)
-    assert len(jobs) == 1
-    assert any(p.sku.startswith("CAP-") for p in jobs[0].required_parts)
 
 
-def test_jobs_explicit_required_parts() -> None:
-    raw = StringIO(
-        "job_id,job_type,customer_name,scheduled_date,required_parts\n"
-        "JOB-9,Install,Test,2026-07-28,"
-        "LINESET-50:1:critical;PAD-CONC:1:high\n"
-    )
-    jobs, warnings = load_jobs_csv(raw)
-    assert len(jobs) == 1
-    parts = {p.sku: p for p in jobs[0].required_parts}
-    assert parts["LINESET-50"].urgency == Urgency.CRITICAL
-    assert parts["PAD-CONC"].quantity_needed == 1
+def _required_parts(raw: str) -> list[dict[str, str]]:
+    parts = []
+    for entry in raw.split(";"):
+        if not entry.strip():
+            continue
+        fields = [field.strip() for field in entry.split(":")]
+        if len(fields) not in (2, 3):
+            raise ValueError(
+                "required_parts entries must be SKU:qty or SKU:qty:urgency."
+            )
+        sku, quantity, *urgency = fields
+        part = {"sku": sku, "name": sku, "quantity_needed": quantity}
+        if urgency:
+            part["urgency"] = urgency[0].lower()
+        parts.append(part)
+    if not parts:
+        raise ValueError("required_parts must contain at least one SKU:qty entry.")
+    return parts
 
 
-def test_jobs_bad_parts_syntax() -> None:
-    raw = StringIO(
-        "job_id,job_type,customer_name,scheduled_date,required_parts\n"
-        "JOB-9,Install,Test,2026-07-28,NOT-A-VALID-ENTRY\n"
-    )
-    # Our defensive parser now catches this and returns a warning
-    jobs, warnings = load_jobs_csv(raw)
-    assert len(jobs) == 0
-    assert len(warnings) == 1
-    assert "Row 2 skipped" in warnings[0]
+def _parse_job(data: dict[str, str]) -> Job:
+    raw = data.pop("required_parts", "")
+    if raw:
+        return Job.model_validate({**data, "required_parts": _required_parts(raw)})
+    job = Job.model_validate(data)
+    job.required_parts = default_parts_for_job_type(job.job_type)
+    return job
+
+
+def load_jobs_csv(source: Source) -> tuple[list[Job], list[str]]:
+    """Load jobs and use job-type defaults when required_parts is blank."""
+    return _load_csv(source, JOB_COLUMNS, "job", _parse_job)

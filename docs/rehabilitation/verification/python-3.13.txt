@@ -1,0 +1,124 @@
++ /tmp/truck-ready-rehabilitation/venv-13/bin/python --version
+Python 3.13.17
++ /tmp/truck-ready-rehabilitation/venv-13/bin/python -m pip --version
+pip 26.2.2 from /tmp/truck-ready-rehabilitation/venv-13/lib/python3.13/site-packages/pip (python 3.13)
++ /tmp/truck-ready-rehabilitation/venv-13/bin/python -m pip check
+WARNING: The directory '/home/strawman3/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
++ /tmp/truck-ready-rehabilitation/venv-13/bin/ruff check app.py src tests scripts/research
+All checks passed!
++ /tmp/truck-ready-rehabilitation/venv-13/bin/ruff format --check app.py src tests scripts/research
+18 files already formatted
++ /tmp/truck-ready-rehabilitation/venv-13/bin/mypy src
+Success: no issues found in 7 source files
++ /tmp/truck-ready-rehabilitation/venv-13/bin/mypy src app.py
+Success: no issues found in 8 source files
++ /tmp/truck-ready-rehabilitation/venv-13/bin/pytest -v --cov=truck_ready --cov-report=term-missing
+============================= test session starts ==============================
+platform linux -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- /tmp/truck-ready-rehabilitation/venv-13/bin/python
+cachedir: .pytest_cache
+rootdir: /home/strawman3/Dev/truck-ready-hvac
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 57 items
+
+tests/research/test_research.py::StockingEvidenceTests::test_access_and_cash_limit_change_choice PASSED [  1%]
+tests/research/test_research.py::StockingEvidenceTests::test_bad_inputs_and_real_data_cannot_enter_research_replay PASSED [  3%]
+tests/research/test_research.py::StockingEvidenceTests::test_no_demand_is_not_created_from_fifty_installations PASSED [  5%]
+tests/research/test_research.py::StockingEvidenceTests::test_numeric_string_days_are_replayed_in_chronological_order PASSED [  7%]
+tests/research/test_research.py::StockingEvidenceTests::test_reference_economics_and_capital_are_distinct PASSED [  8%]
+tests/research/test_research.py::StockingEvidenceTests::test_same_truck_cannot_reuse_one_spare_on_consecutive_days PASSED [ 10%]
+tests/research/test_research.py::StockingEvidenceTests::test_sensitivities_include_all_four_classes PASSED [ 12%]
+tests/research/test_research.py::StockingEvidenceTests::test_shop_depletion_during_lead_time PASSED [ 14%]
+tests/research/test_research.py::StockingEvidenceTests::test_uncovered_equipment_is_not_counted_as_served PASSED [ 15%]
+tests/research/test_research.py::StockingEvidenceTests::test_unknown_compatibility_or_missing_cost_evidence_excludes PASSED [ 17%]
+tests/research/test_research.py::DatasetGateTests::test_missing_provenance_and_part_number_mismatch_rejected PASSED [ 19%]
+tests/research/test_research.py::DatasetGateTests::test_partial_model_cannot_be_verified PASSED [ 21%]
+tests/research/test_research.py::DatasetGateTests::test_repository_evidence_tables_are_valid PASSED [ 22%]
+tests/research/test_research.py::DatasetGateTests::test_retailer_cannot_replace_oem_mapping_evidence PASSED [ 24%]
+tests/research/test_research.py::DatasetGateTests::test_unresolved_or_original_only_rows_cannot_be_promoted PASSED [ 26%]
+tests/test_app.py::test_demo_renders_checklist_and_exports PASSED        [ 28%]
+tests/test_app.py::test_upload_mode_waits_for_both_files PASSED          [ 29%]
+tests/test_core.py::test_build_stock_index PASSED                        [ 31%]
+tests/test_core.py::test_check_job_parts_all_available PASSED            [ 33%]
+tests/test_core.py::test_check_job_parts_missing PASSED                  [ 35%]
+tests/test_core.py::test_check_all_jobs_with_seed_data PASSED            [ 36%]
+tests/test_core.py::test_build_checklist_produces_actionable_output PASSED [ 38%]
+tests/test_core.py::test_partial_stock_stages_available_and_flags_shortfall PASSED [ 40%]
+tests/test_core.py::test_absent_sku_generates_reorder PASSED             [ 42%]
+tests/test_core.py::test_default_parts_for_common_types PASSED           [ 43%]
+tests/test_core.py::test_stock_index_aggregates_duplicate_skus_without_mutating_input PASSED [ 45%]
+tests/test_export.py::test_checklist_to_dict_roundtrip_keys PASSED       [ 47%]
+tests/test_export.py::test_checklist_to_json_string_is_valid_json PASSED [ 49%]
+tests/test_export.py::test_export_checklist_json_writes_file PASSED      [ 50%]
+tests/test_io.py::test_load_inventory_from_sample_file PASSED            [ 52%]
+tests/test_io.py::test_load_jobs_from_sample_file PASSED                 [ 54%]
+tests/test_io.py::test_inventory_missing_required_column PASSED          [ 56%]
+tests/test_io.py::test_inventory_invalid_quantity PASSED                 [ 57%]
+tests/test_io.py::test_jobs_default_parts_when_column_empty PASSED       [ 59%]
+tests/test_io.py::test_jobs_explicit_required_parts PASSED               [ 61%]
+tests/test_io.py::test_jobs_bad_parts_syntax PASSED                      [ 63%]
+tests/test_io.py::test_binary_upload_accepts_bom_and_normalized_headers PASSED [ 64%]
+tests/test_io.py::test_empty_inventory_is_valid[] PASSED                 [ 66%]
+tests/test_io.py::test_empty_inventory_is_valid[sku,name,quantity\n] PASSED [ 68%]
+tests/test_io.py::test_inventory_error_keeps_valid_rows_and_reports_physical_line PASSED [ 70%]
+tests/test_io.py::test_malformed_quoted_csv PASSED                       [ 71%]
+tests/test_io.py::test_invalid_encoding PASSED                           [ 73%]
+tests/test_io.py::test_duplicate_inventory_header PASSED                 [ 75%]
+tests/test_io.py::test_missing_file_has_csv_context PASSED               [ 77%]
+tests/test_io.py::test_jobs_bad_field_has_row_and_field[JOB-9,,Test,2026-07-28,-job_type] PASSED [ 78%]
+tests/test_io.py::test_jobs_bad_field_has_row_and_field[JOB-9,Install,Test,,-scheduled_date] PASSED [ 80%]
+tests/test_io.py::test_jobs_bad_field_has_row_and_field[JOB-9,Install,Test,2026-07-28,CAP-1:1:asap-required_parts.0.urgency] PASSED [ 82%]
+tests/test_io.py::test_jobs_bad_field_has_row_and_field[JOB-9,Install,Test,2026-07-28,CAP-1:0-required_parts.0.quantity_needed] PASSED [ 84%]
+tests/test_models.py::test_inventory_item_normalizes_sku PASSED          [ 85%]
+tests/test_models.py::test_inventory_item_rejects_negative_quantity PASSED [ 87%]
+tests/test_models.py::test_required_part_defaults PASSED                 [ 89%]
+tests/test_models.py::test_job_normalizes_id PASSED                      [ 91%]
+tests/test_models.py::test_inventory_and_required_parts_reject_blank_skus[] PASSED [ 92%]
+tests/test_models.py::test_inventory_and_required_parts_reject_blank_skus[  ] PASSED [ 94%]
+tests/test_models.py::test_job_rejects_whitespace_id PASSED              [ 96%]
+tests/test_pdf.py::test_checklist_to_pdf_bytes_is_valid_pdf PASSED       [ 98%]
+tests/test_pdf.py::test_pdf_contains_expected_sections PASSED            [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.17-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+src/truck_ready/__init__.py       6      0   100%
+src/truck_ready/core.py          89      1    99%   231
+src/truck_ready/export.py        13      0   100%
+src/truck_ready/io.py           106      4    96%   106-107, 139, 151
+src/truck_ready/models.py        92      3    97%   98, 101, 144
+src/truck_ready/pdf.py          100      4    96%   91-92, 190-191
+src/truck_ready/seed.py           7      0   100%
+-----------------------------------------------------------
+TOTAL                           413     12    97%
+============================== 57 passed in 1.49s ==============================
++ /tmp/truck-ready-rehabilitation/venv-13/bin/python scripts/research/validate_datasets.py
+{
+  "validation": "PASS",
+  "coverage": {
+    "as_of": "2026-11-20",
+    "equipment_families_investigated": 10,
+    "marketing_states": {
+      "current_marketed": 5,
+      "legacy_documented": 3,
+      "unresolved": 2
+    },
+    "distinct_original_oem_numbers": 21,
+    "verified_original_mappings": 24,
+    "exact_models_with_original_evidence": 4,
+    "families_with_original_evidence": 3,
+    "unresolved_compatibility_records": 12,
+    "actionable_mappings": 0,
+    "competitors": 7,
+    "source_records": 60,
+    "consequential_claims": 17
+  }
+}
++ /tmp/truck-ready-rehabilitation/venv-13/bin/python scripts/research/stocking_scenario.py
++ cmp /tmp/truck-ready-rehabilitation/final-scenario.json docs/research/verification/scenario-results.json
++ set +x
+All gates exited 0

@@ -37,3 +37,16 @@ def test_job_normalizes_id() -> None:
         scheduled_date="2026-07-28",
     )
     assert job.job_id == "JOB-1001"
+
+
+@pytest.mark.parametrize("sku", ["", "  "])
+def test_inventory_and_required_parts_reject_blank_skus(sku: str) -> None:
+    with pytest.raises(ValidationError, match="sku"):
+        InventoryItem(sku=sku, name="Cap", quantity=1)
+    with pytest.raises(ValidationError, match="sku"):
+        RequiredPart(sku=sku, name="Cap")
+
+
+def test_job_rejects_whitespace_id() -> None:
+    with pytest.raises(ValidationError, match="job_id"):
+        Job(job_id=" ", job_type="Repair", customer_name="Test", scheduled_date="Today")
