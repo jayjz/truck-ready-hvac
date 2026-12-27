@@ -8,8 +8,8 @@ Maintain this document as a living plan. After each phase record actual commit, 
 |---|---|---|---|
 | 0 - Establish baseline | Exact rehab ancestry, clean isolated worktree, existing v1 clean install and regression, preserve research | Native checks or exact blocker, immutable evidence | Verified |
 | 1 - Domain and contract | V2 typed normalized jobs, stock locations, demand allocations, shortage reasons, deterministic scenario/edit behavior | Independent expected-output fixtures, capacity conservation and v1 common-case parity | Verified |
-| 2 - Flagship UX | Complete responsive field/service-manager journey with coherent design and working controls | Actual 3-viewport navigation, import and dispatch flows | Pending |
-| 3 - Exports and resilience | Review/staging checklist, offline JSON/print, local-only data boundaries, truthful invalid/empty state handling | Actual downloads and print, reload, malformed input and zero-stock tests | Pending |
+| 2 - Flagship UX | Complete responsive field/service-manager journey with coherent design and working controls | Actual 3-viewport navigation, import and dispatch flows | Verified |
+| 3 - Exports and resilience | Review/staging checklist, offline JSON/print, local-only data boundaries, truthful invalid/empty state handling | Actual downloads and print, reload, malformed input and zero-stock tests | Verified |
 | 4 - Hardening and candidate | Dependency review, reproducible static build, docs, screenshots, demo script, review receipt | All required gates or explicit TECH_FAIL; feature commit and non-force remote verification if allowed | Pending |
 
 ## Progress / decision log
@@ -29,3 +29,7 @@ Design review for phase 2: replace a generic KPI grid with a dispatch sheet and 
 ### 2026-12-26 20:50 ET · Phase 1
 
 Phase 0 checkpoint 913e326. web/ npm install --ignore-scripts, npm run lint, npm run typecheck, npm test exit 0. Seven Node suites with live v1 subprocess, fixed action dictionary and 125 count combinations. Scope is a reporting filter over all jobs at the current depot. No release of hidden reservations. Dates require explicit ISO resolution in CSV. Reorder flags carry no procurement quantity. Next connect screens and prove browser behavior.
+
+### 2026-12-26 20:59 ET · Phases 2 and 3
+
+Domain checkpoint b64874f. Integrated dispatch, truck and depot scopes, stock desk, advisory review, scenario comparison, checkbox review, JSON, print and standalone text-safe HTML together. npm run lint, npm run build (includes typecheck) and npm run test:e2e exit 0. Chromium 161.0.8219.4 on 390×844, 768×1024 and 1440×900. First runs exposed an implicit script policy warning and two test harness errors (accessible selector, literal backslash-n). Set explicit same-origin scripts, used the combobox role and corrected the fixture bytes. Reviewed screenshots, condensed tablet van area, restored mobile source label, made mobile selections focus the load plan, exposed whole-depot deltas and reran all three. No browser errors or off-origin app traffic in these runs. Final clean install and packaging remain.

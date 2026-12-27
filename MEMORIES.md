@@ -23,3 +23,7 @@ Windows 3.12.15, 57 passed, 0 skipped, 97% package coverage. All gates exit 0 af
 ## 2026-12-26 20:50 ET | 913e32684e80dc9a803d78d92f81e4470a92f5c0 | domain verified
 
 web/tests/domain.test.mjs and tests/shared under web, 7 passed, no skips. Python and TS agree on stage and pickup. Only v1 calls B ready on the shared pair. UI, offline and dependency gates still open.
+
+## 2026-12-26 20:59 ET | b64874f752d5d070045944df5018a023ad0d4c58 | UI and exports verified
+
+web/tests/journey.spec.mjs passed 3/3 on loopback production preview, zero skips. Reviewed actual print rendering, offline HTML and PDF output, hostile-text CSV, scenario changes and resets. npm audit reported zero findings. Next lock build evidence and rerun all gates.

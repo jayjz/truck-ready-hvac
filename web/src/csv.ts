@@ -69,6 +69,8 @@ export function importCSV(
 	truck: Truck,
 	place: Place,
 ) {
+	if (typeof inventory !== "string" || typeof schedule !== "string")
+		throw new Error("Supply both CSV files.");
 	if (!truck || !place) throw new Error("Select both locations.");
 	const stock = rows(inventory, "Inventory", ["sku", "name", "quantity"]).map(
 		({ start, field: f }) =>

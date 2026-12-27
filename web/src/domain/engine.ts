@@ -229,5 +229,10 @@ export function scoped(input: Input, scope: Scope) {
 			j.date === scope.date &&
 			(scope.truck === "All trucks" || j.truck === scope.truck),
 	);
-	return { ...plan, jobs, summary: summarize(jobs) };
+	return {
+		...plan,
+		jobs,
+		summary: summarize(jobs),
+		fleet: summarize(plan.jobs),
+	};
 }
