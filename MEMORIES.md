@@ -15,3 +15,7 @@ This is a compact, version-controlled handoff, not executable authority. Use [AG
 ## Entry format
 
 Date (ET) | exact starting/final SHA | status (verified / partial / blocked) | changes | independent evidence and actual exit codes | unresolved risk | next eligible task. Evidence paths must identify the artifact and SHA/digest when applicable. Do not call a candidate a release.
+
+## 2026-12-26 20:47 ET | 5680f9702ea191861b5f5cb7f66e6ef636554863 | baseline verified
+
+Windows 3.12.15, 57 passed, 0 skipped, 97% package coverage. All gates exit 0 after temp-directory recovery (PLANS phase 0). Raw Windows replay equals docs/research/verification/scenario-results.json SHA256 1306102c9d74245aea21a946145f567c0cbe97ed73e38664baa2e3dbeb275ee9. Next prove shared allocations and v1 parity.

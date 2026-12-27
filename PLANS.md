@@ -6,7 +6,7 @@ Maintain this document as a living plan. After each phase record actual commit, 
 
 | Phase | Outcome | Gate | Status |
 |---|---|---|---|
-| 0 - Establish baseline | Exact rehab ancestry, clean isolated worktree, existing v1 clean install and regression, preserve research | Native checks or exact blocker, immutable evidence | Pending |
+| 0 - Establish baseline | Exact rehab ancestry, clean isolated worktree, existing v1 clean install and regression, preserve research | Native checks or exact blocker, immutable evidence | Verified |
 | 1 - Domain and contract | V2 typed normalized jobs, stock locations, demand allocations, shortage reasons, deterministic scenario/edit behavior | Independent expected-output fixtures, capacity conservation and v1 common-case parity | Pending |
 | 2 - Flagship UX | Complete responsive field/service-manager journey with coherent design and working controls | Actual 3-viewport navigation, import and dispatch flows | Pending |
 | 3 - Exports and resilience | Review/staging checklist, offline JSON/print, local-only data boundaries, truthful invalid/empty state handling | Actual downloads and print, reload, malformed input and zero-stock tests | Pending |
@@ -17,3 +17,11 @@ Maintain this document as a living plan. After each phase record actual commit, 
 - 2026-12-26: repo inspection identifies the rehabilitated base and the product redesign opportunity. No implementation or fresh functional checks yet.
 - Architecture default: add `web/` using React + TypeScript and static Vite build; no cloud backend. If an existing compatible browser stack is found, record comparative tradeoffs and use the smaller verified equivalent. No split-brain rule engines for V2; Python remains the v1 reference.
 - Stop on a real authority, entitlement, unsafe data or unavailable dependency blocker. Otherwise make reversible local product decisions without repeated owner prompts. A missing future integration is not a reason to stall a valid demo.
+
+### 2026-12-26 20:47 ET · Phase 0
+
+Clean isolated feat/foundry-truckready-v2 at 5680f9702ea191861b5f5cb7f66e6ef636554863, immediate parent 62532d2. ls-remote matched all three kickoff refs. Inspected rehabilitation audit, fixtures, tests, source and CI. Keep v1 CSV normalization, strict file gate, partial staging, related jobs and offline handoff. Replace independent snapshot scoring in V2 with one reservation per unit across the whole input. Generic BOMs require review. No research data enters the app.
+
+Fresh checkout .venv, pinned pip install, pip check, both Ruff gates, mypy, pytest, validator and raw subprocess replay all exit 0 on Windows 3.12.15. Initial sandbox network denial and pytest temp permissions resolved through scoped approval and --basetemp=.venv/foundry-tests. One cache write warning. Reran dataset validation without truncating its output. See memory for digest.
+
+Design review for phase 2: replace a generic KPI grid with a dispatch sheet and a vehicle loading detail. Desktop [day / depot / truck][packet] above [job queue | selected van + load list]. Mobile [truck][job selector][load list][packet]. Left align names, right align counts. Ink #19262f, steel #506371, mist #f2f5f6, signal yellow #ffca37, teal #096955, oxide #ae372b. Barlow Condensed for fleet identity, Public Sans for operation. One original illustrated service van anchors the selected truck.
