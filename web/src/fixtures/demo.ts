@@ -11,7 +11,8 @@ import {
 const north = "North depot",
 	south = "South depot";
 export const depots = [north, south];
-const [one, two, three] = ["Truck 01", "Truck 02", "Truck 03"] as const;
+export const demoFleet = ["Truck 01", "Truck 02", "Truck 03"] as const;
+const [one, two, three] = demoFleet;
 const [cap, filter, cont, whip, belt, motor, drain] = [
 	"CAP-45-5",
 	"FLT-20X25",
@@ -133,7 +134,8 @@ export function demo(depot = north) {
 			]
 		: [bin(one, drain, 3), bin("Shop", filter, 1)];
 	return validate(inputSchema, {
-		schema: "truck-ready/input/2",
+		schema: "truck-ready/input/3",
+		fleet: [one, two, three],
 		depot,
 		source: "Fictional demo",
 		jobs,

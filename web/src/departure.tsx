@@ -100,9 +100,9 @@ export function Departure({
 				)}
 				<p>
 					{reviewed.length} of {s.actions.length} lines reviewed.{" "}
-					{report.notice}
+					{report.notice} {report.allocation}
 				</p>
-				{(["STAGE", "PICK_UP", "REORDER"] as const).map((kind) => {
+				{(["STAGE", "PICK_UP", "SOURCE", "REORDER"] as const).map((kind) => {
 					const lines = s.actions.filter((a) => a.kind === kind);
 					if (!lines.length) return null;
 					return (
@@ -111,8 +111,10 @@ export function Departure({
 								{kind === "STAGE"
 									? "Stage on truck"
 									: kind === "PICK_UP"
-										? "Pick up before departure"
-										: "Reorder suggestions"}
+										? "Pick up at shop"
+										: kind === "SOURCE"
+											? "Source externally · supply unresolved"
+											: "Reorder suggestions"}
 							</h3>
 							{lines.map((a) => (
 								<label className="check" key={a.key}>

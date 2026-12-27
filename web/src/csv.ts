@@ -123,7 +123,8 @@ export function importCSV(
 		}),
 	);
 	return validate(inputSchema, {
-		schema: "truck-ready/input/2",
+		schema: "truck-ready/input/3",
+		fleet: [...new Set([truck, place].filter((x) => x !== "Shop"))],
 		source: "CSV v1",
 		depot: "Imported depot",
 		jobs,

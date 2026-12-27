@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { scoped, type Scope } from "./domain/engine.ts";
-import { trucks, validate, type Input } from "./domain/model.ts";
+import { vehicle, validate, type Input } from "./domain/model.ts";
 
 const header = z.object({
-	schema: z.literal("truck-ready/departure/2"),
+	schema: z.literal("truck-ready/departure/3"),
 	generatedAt: z.iso.datetime(),
 	scope: z.strictObject({
 		date: z.iso.date(),
-		truck: z.enum([...trucks, "All trucks"]),
+		truck: z.union([vehicle, z.literal("All trucks")]),
 	}),
 	reviewed: z.array(z.string()),
 });
@@ -22,7 +22,7 @@ export function packet(
 	if (!jobs.length || summary.unresolved)
 		throw new Error("Resolve all selected jobs before export.");
 	const meta = validate(header, {
-		schema: "truck-ready/departure/2",
+		schema: "truck-ready/departure/3",
 		generatedAt,
 		scope,
 		reviewed,
@@ -35,6 +35,7 @@ export function packet(
 		throw new Error("Invalid review list");
 	return {
 		...meta,
+		allocation: "Selected day only. Recheck stock before another departure.",
 		depot: input.depot,
 		source: input.source,
 		scenario,

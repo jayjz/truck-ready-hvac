@@ -1,6 +1,18 @@
 # Truck Ready V2 — execution plan
 
-Active mission: [FOUNDRY-001](docs/operations/FOUNDRY-001.md). Target: locally runnable, deployable-but-not-deployed static demo. The product contract [DEMO-V2](docs/product/DEMO-V2.md) is normative for this mission. The [verification gates](docs/verification/DEMO-GATES.md) define evidence. Preserve previous research and the existing v1 runtime.
+## FOUNDRY-002 · Customer Zero
+
+2026-12-26 21:29 ET. Clean feat/foundry-truckready-v2 at 2dc8f4ed9c124827e9f941c64f6161d955b3c08a matches GitHub, rehab ancestor 62532d2. Inspected prior receipt, source and contracts. Original npm test 8/8 and dist digest 0c4cd3c6… match. Keep v1, original receipts and the single allocator.
+
+1. Version day-isolated reservations, configurable fleet and separate shop versus external actions. Prove conservation and paired Python behavior.
+2. Parse local tabular and labelled documents with bounded readers. Reject ambiguity, preserve source locations, require editable review and affirmative application. Carry the existing ink, yellow, Public Sans and Barlow identity through [files → fleet → review] with a mobile row editor instead of a wide spreadsheet.
+3. Generate synthetic office files. Exercise eight vehicles, errors in every format, privacy, packet and reset. Recheck native gates, dependencies, artifacts and publish only the assigned feature branch.
+
+2026-12-26 21:30 ET · Phase 1. New input and packet schema 3. Each day is a separate projection from source counts. Truck filtering follows shared shop allocation. SOURCE carries only unresolved units. Configured fleet membership required. npm test 9 passed, typecheck exit 0. Next file boundary.
+
+## Historical plan
+
+Previous mission: [FOUNDRY-001](docs/operations/FOUNDRY-001.md). Target: locally runnable, deployable-but-not-deployed static demo. The product contract [DEMO-V2](docs/product/DEMO-V2.md) is normative for this mission. The [verification gates](docs/verification/DEMO-GATES.md) define evidence. Preserve previous research and the existing v1 runtime.
 
 Maintain this document as a living plan. After each phase record actual commit, timestamps, observed commands/results, decisions and remaining work. Keep each phase independently testable. Mark completed only with evidence; do not manufacture timestamps or verdicts.
 

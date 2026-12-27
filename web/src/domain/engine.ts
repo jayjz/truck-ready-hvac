@@ -22,7 +22,7 @@ type Line = Job["parts"][number] & {
 	stage: number;
 	shop: number;
 	short: number;
-	pickup: number;
+	gap: number;
 	reason: string;
 	reorder: string | null;
 	cost: number | null;
@@ -34,10 +34,12 @@ export type Result = Job & {
 	priority: Line["urgency"];
 	stage: number;
 	need: number;
-	pickup: number;
+	gap: number;
 };
-export function allocate(raw: Input) {
+export function allocate(raw: Input, day?: string) {
 	const input = validate(inputSchema, raw);
+	if (day === undefined && new Set(input.jobs.map((j) => j.date)).size > 1)
+		throw new Error("Select one departure day.");
 	const bins = new Map<string, Bin>();
 	const names = new Map<string, string>();
 	for (const row of input.stock) {
@@ -79,16 +81,18 @@ export function allocate(raw: Input) {
 		bin.free -= amount;
 		return amount;
 	}
-	const jobs: Result[] = input.jobs.map((job) => ({
-		...job,
-		lines: [],
-		state: "Unresolved",
-		stage: 0,
-		need: 0,
-		pickup: 0,
-		priority:
-			levels.find((u) => job.parts.some((p) => p.urgency === u)) ?? "low",
-	}));
+	const jobs: Result[] = input.jobs
+		.filter((j) => !day || j.date === day)
+		.map((job) => ({
+			...job,
+			lines: [],
+			state: "Unresolved",
+			stage: 0,
+			need: 0,
+			gap: 0,
+			priority:
+				levels.find((u) => job.parts.some((p) => p.urgency === u)) ?? "low",
+		}));
 	const demand = jobs.flatMap((job) =>
 		job.parts.map((part, index) => ({ job, part, index })),
 	);
@@ -104,13 +108,13 @@ export function allocate(raw: Input) {
 		const { sku, need } = part;
 		const truck = get(job.truck, sku);
 		const stage = take(truck, need);
-		const pickup = need - stage;
-		const depot = pickup ? get("Shop", sku) : undefined;
-		const shop = depot ? take(depot, pickup) : 0;
-		const short = pickup - shop;
-		truck.unmet += pickup;
+		const gap = need - stage;
+		const depot = gap ? get("Shop", sku) : undefined;
+		const shop = depot ? take(depot, gap) : 0;
+		const short = gap - shop;
+		truck.unmet += gap;
 		if (depot) depot.unmet += short;
-		const reason = !pickup
+		const reason = !gap
 			? "Covered on truck"
 			: truck.absent
 				? "No truck listing"
@@ -129,7 +133,7 @@ export function allocate(raw: Input) {
 			index,
 			name: truck.name,
 			stage,
-			pickup,
+			gap,
 			shop,
 			short,
 			reason,
@@ -138,9 +142,8 @@ export function allocate(raw: Input) {
 		});
 		job.need += need;
 		job.stage += stage;
-		job.pickup += pickup;
-		job.state =
-			job.pickup === 0 ? "Ready" : job.stage ? "Partial" : "Not ready";
+		job.gap += gap;
+		job.state = job.gap === 0 ? "Ready" : job.stage ? "Partial" : "Not ready";
 	}
 	jobs.sort(
 		(a, b) =>
@@ -167,7 +170,7 @@ export function summarize(jobs: Result[]) {
 				urgency: l.urgency,
 			};
 			function action(
-				kind: "STAGE" | "PICK_UP" | "REORDER",
+				kind: "STAGE" | "PICK_UP" | "SOURCE" | "REORDER",
 				quantity: number | null,
 				reason: string,
 			) {
@@ -181,17 +184,15 @@ export function summarize(jobs: Result[]) {
 			}
 			return [
 				...(l.stage ? [action("STAGE", l.stage, "Reserved on truck")] : []),
-				...(l.pickup
+				...(l.shop
+					? [action("PICK_UP", l.shop, `${l.reason} · Reserved at shop`)]
+					: []),
+				...(l.short
 					? [
 							action(
-								"PICK_UP",
-								l.pickup,
-								l.reason +
-									" · " +
-									l.shop +
-									" from shop, " +
-									l.short +
-									" to source",
+								"SOURCE",
+								l.short,
+								`${l.reason} · No remaining shop supply. Confirm availability.`,
 							),
 						]
 					: []),
@@ -200,7 +201,7 @@ export function summarize(jobs: Result[]) {
 		}),
 	);
 	const lines = jobs.flatMap((j) => j.lines);
-	const total = (field: "shop" | "short" | "stage" | "pickup") =>
+	const total = (field: "shop" | "short" | "stage" | "gap") =>
 		lines.reduce((n, l) => n + l[field], 0);
 	const priced = lines.filter((l) => l.short && l.cost !== null);
 	return {
@@ -208,7 +209,8 @@ export function summarize(jobs: Result[]) {
 		jobs: jobs.length,
 		unresolved: jobs.filter((j) => j.state === "Unresolved").length,
 		stage: total("stage"),
-		pickup: total("pickup"),
+		gap: total("gap"),
+		pickup: total("shop"),
 		shop: total("shop"),
 		short: total("short"),
 		pricedUnits: priced.reduce((n, l) => n + l.short, 0),
@@ -223,7 +225,7 @@ export function summarize(jobs: Result[]) {
 }
 export type Scope = { date: string; truck: Truck | "All trucks" };
 export function scoped(input: Input, scope: Scope) {
-	const plan = allocate(input);
+	const plan = allocate(input, scope.date);
 	const jobs = plan.jobs.filter(
 		(j) =>
 			j.date === scope.date &&

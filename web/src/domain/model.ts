@@ -1,11 +1,9 @@
 import { z } from "zod";
 
-export const trucks = ["Truck 01", "Truck 02", "Truck 03"] as const;
-export const places = [...trucks, "Shop"] as const;
 export const levels = ["critical", "high", "medium", "low"] as const;
 export const states = ["Ready", "Partial", "Not ready", "Unresolved"] as const;
-export type Truck = (typeof trucks)[number];
-export type Place = (typeof places)[number];
+export type Truck = string;
+export type Place = string;
 export type Level = (typeof levels)[number];
 const label = z.string().trim().min(1).max(180);
 export const code = label
@@ -14,11 +12,21 @@ export const code = label
 		/^[\p{L}\p{N}][\p{L}\p{N}_. /-]*$/u,
 		"Use letters, digits, spaces, slash, dot, dash or underscore",
 	);
+export const vehicle = label
+	.max(40)
+	.regex(
+		/^[\p{L}\p{N}][\p{L}\p{N} ._/-]*$/u,
+		"Use a truck name with letters or numbers",
+	)
+	.refine(
+		(v) => !/^(shop|all trucks|all locations)$/i.test(v),
+		"This name is reserved",
+	);
 const units = z.int().min(0).max(999999);
 const item = z.strictObject({
 	sku: code,
 	name: label,
-	place: z.enum(places),
+	place: z.union([vehicle, z.literal("Shop")]),
 	count: units,
 	point: units.default(5),
 	cost: z.number().min(0).max(999999).nullable().default(null),
@@ -30,7 +38,7 @@ const part = z.strictObject({
 });
 const job = z.strictObject({
 	id: code,
-	truck: z.enum(trucks),
+	truck: vehicle,
 	tech: label,
 	site: label,
 	type: label,
@@ -41,13 +49,28 @@ const job = z.strictObject({
 });
 export const inputSchema = z
 	.strictObject({
-		schema: z.literal("truck-ready/input/2"),
-		source: z.enum(["Fictional demo", "CSV v1"]),
+		schema: z.literal("truck-ready/input/3"),
+		source: z.enum(["Fictional demo", "CSV v1", "Reviewed documents"]),
 		depot: label,
+		fleet: z.array(vehicle).min(1),
 		jobs: z.array(job).max(500),
 		stock: z.array(item).max(5000),
 	})
 	.superRefine((input, ctx) => {
+		const fleet = new Set(input.fleet);
+		if (
+			new Set(input.fleet.map((t) => t.toUpperCase())).size !==
+			input.fleet.length
+		)
+			ctx.addIssue({ code: "custom", message: "Duplicate truck name" });
+		if (
+			input.jobs.some((j) => !fleet.has(j.truck)) ||
+			input.stock.some((i) => i.place !== "Shop" && !fleet.has(i.place))
+		)
+			ctx.addIssue({
+				code: "custom",
+				message: "Unknown truck. Assign each row to the configured fleet.",
+			});
 		const ids = new Set<string>();
 		input.jobs.forEach((j, i) => {
 			if (ids.has(j.id))

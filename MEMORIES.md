@@ -35,3 +35,7 @@ Clean static build, 8 domain checks and all 3 browser cases passed. Synthetic ca
 ## 2026-12-26 21:04 ET | 5fa4329532cef86b88ab4335d91942f779098464 | TECH_PASS local candidate
 
 [Technical receipt](docs/verification/FOUNDRY-001.md) and exports/foundry-sha256.txt identify tested source and packaged head. All required exits 0, Python 57 passed (97%), web 8 passed, Chromium 3 passed, no skips. Static manifest SHA256 0c4cd3c6a5ac1d17f5e16b3ef45e1ff0381b7e05c31e76ff1081df16a0e1e980. No pilot or hosting evidence. Next review a synthetic dispatcher-to-technician handoff with the owner.
+
+## 2026-12-26 21:30 ET | 2dc8f4ed9c124827e9f941c64f6161d955b3c08a | Customer Zero domain verified
+
+web/tests/domain.test.mjs 9/9 and typecheck exit 0. Selected day isolation, arbitrary fleet names, shop vs external demand and Python common quantities. Archived 001 retains the previous cross-day semantics. Next verify document onboarding.

@@ -18,7 +18,7 @@ import { Board, Stock } from "./board.tsx";
 import { Departure } from "./departure.tsx";
 import { Edit, Modal, options, Upload, type Editor } from "./forms.tsx";
 import { demo, depots } from "./fixtures/demo.ts";
-import { trucks, type Input } from "./domain/model.ts";
+import type { Input } from "./domain/model.ts";
 import { scoped, type Scope } from "./domain/engine.ts";
 const routes = ["dispatch", "stock", "packet"] as const;
 const page = () => routes.find((r) => location.hash === `#${r}`) ?? "dispatch";
@@ -126,7 +126,7 @@ function App() {
 								: "Departure packet"}
 					</h1>
 					<div className="scopes">
-						{view !== "stock" && (
+						{
 							<label>
 								<CalendarDays />
 								<select
@@ -152,7 +152,7 @@ function App() {
 								</select>
 								<ChevronDown />
 							</label>
-						)}
+						}
 						<label>
 							<Warehouse />
 							<select
@@ -179,7 +179,7 @@ function App() {
 										clear();
 									}}
 								>
-									{options(["All trucks", ...trucks])}
+									{options(["All trucks", ...input.fleet])}
 								</select>
 								<ChevronDown />
 							</label>
@@ -201,7 +201,7 @@ function App() {
 								{s.jobs} · Pickup {old.summary.pickup} → {s.pickup} · To source{" "}
 								{old.summary.short} → {s.short}
 								<small>
-									Whole depot, all dates · Ready {old.fleet.ready}/
+									Whole depot, selected day · Ready {old.fleet.ready}/
 									{old.fleet.jobs} → {plan.fleet.ready}/{plan.fleet.jobs} ·
 									Pickup {old.fleet.pickup} → {plan.fleet.pickup} · To source{" "}
 									{old.fleet.short} → {plan.fleet.short}

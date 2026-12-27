@@ -176,18 +176,18 @@ for (const [width, height] of [
 		for (const box of await boxes.all()) await box.check();
 		const report = await json();
 		expect(report).toMatchObject({
-			schema: "truck-ready/departure/2",
+			schema: "truck-ready/departure/3",
 			source: "CSV v1",
 			scenario: false,
 			jobs: [{ id: "ABC", site, truck: "Truck 02", stage: 1, type: "=Test" }],
-			summary: { short: 3, stage: 1, pickup: 3, shop: 0, ready: 0 },
+			summary: { short: 3, stage: 1, pickup: 0, gap: 3, shop: 0, ready: 0 },
 		});
 		expect(report.reviewed).toHaveLength(5);
 		expect(report.summary.actions.map((a) => [a.kind, a.quantity])).toEqual([
 			["STAGE", 1],
-			["PICK_UP", 2],
+			["SOURCE", 2],
 			["REORDER", null],
-			["PICK_UP", 1],
+			["SOURCE", 1],
 			["REORDER", null],
 		]);
 		const offline = await save("Offline copy", "html");

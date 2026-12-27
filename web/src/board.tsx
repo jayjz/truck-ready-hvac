@@ -16,7 +16,7 @@ import {
 	Plus,
 } from "lucide-react";
 import { options, type Editor } from "./forms.tsx";
-import { levels, states, places, type Input } from "./domain/model.ts";
+import { levels, states, type Input } from "./domain/model.ts";
 import type { Result, scoped } from "./domain/engine.ts";
 export type Plan = ReturnType<typeof scoped>;
 type Open = (e: Editor) => void;
@@ -174,7 +174,7 @@ function Detail({ job, plan, edit }: { job: Result; plan: Plan; edit: Open }) {
 										</span>
 									)}
 								</div>
-								{l.pickup > 0 && (
+								{l.gap > 0 && (
 									<small>
 										{l.reason}. {l.shop > 0 && `${l.shop} reserved at shop.`}{" "}
 										{l.short > 0 && "Shop cannot cover the balance."}
@@ -357,7 +357,7 @@ export function Stock({
 					onChange={(e) => filter(e.target.value)}
 				>
 					<option value="">All locations</option>
-					{options(places)}
+					{options([...input.fleet, "Shop"])}
 				</select>
 				<button className="primary" type="button" onClick={() => edit({})}>
 					<Plus />
@@ -365,8 +365,9 @@ export function Stock({
 				</button>
 			</div>
 			<p>
-				{input.depot} · All dates and trucks. Truck gaps flow to shop demand.
-				Only unmet shop units need sourcing. Absent rows have no listed supply.
+				{input.depot} · Selected day, all trucks. Truck gaps flow to shop
+				demand. Only unmet shop units need sourcing. Absent rows have no listed
+				supply.
 			</p>
 			<div className="bin columns">
 				<span>Part</span>

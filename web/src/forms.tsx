@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { demoFleet } from "./fixtures/demo.ts";
 import { X } from "lucide-react";
 import { importCSV, readCSV } from "./csv.ts";
 import {
@@ -6,8 +7,6 @@ import {
 	changeJob,
 	countOf,
 	levels,
-	places,
-	trucks,
 	type Input,
 	type Item,
 	type Job,
@@ -118,7 +117,7 @@ export function Edit({
 					<label>
 						Assigned truck
 						<select name="truck" defaultValue={job.truck}>
-							{options(trucks)}
+							{options(input.fleet)}
 						</select>
 					</label>
 					<label>
@@ -140,7 +139,7 @@ export function Edit({
 					<label>
 						Location
 						<select name="place" defaultValue={item?.place}>
-							{options(item ? [item.place] : places)}
+							{options(item ? [item.place] : [...input.fleet, "Shop"])}
 						</select>
 					</label>
 					<label>
@@ -185,6 +184,7 @@ export function Edit({
 export const options = (items: readonly string[]) =>
 	items.map((x) => <option key={x}>{x}</option>);
 export function Upload({ save }: { save: (i: Input) => void }) {
+	const defaults = demoFleet;
 	const [error, fail] = useState("");
 	const [busy, setBusy] = useState(false);
 	const active = useRef(true);
@@ -232,7 +232,7 @@ export function Upload({ save }: { save: (i: Input) => void }) {
 					Inventory location
 					<select name="place" required defaultValue="">
 						<option value="">Choose location</option>
-						{options(places)}
+						{options([...defaults, "Shop"])}
 					</select>
 				</label>
 				<label>
@@ -243,7 +243,7 @@ export function Upload({ save }: { save: (i: Input) => void }) {
 					Jobs truck
 					<select name="truck" required defaultValue="">
 						<option value="">Choose truck</option>
-						{options(trucks)}
+						{options(defaults)}
 					</select>
 				</label>
 				{error && <p role="alert">{error}</p>}

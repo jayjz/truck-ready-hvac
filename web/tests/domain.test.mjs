@@ -15,10 +15,10 @@ const inv = "sku,name,quantity\n",
 	jobs = "job_id,customer_name,scheduled_date,job_type,required_parts\n";
 const row = `A,Depot,${day},Test,`;
 const load = (i, j) => importCSV(inv + i, jobs + j, t, t);
-const pair = load(
-	"cap,Foil,4",
-	`${row}CAP:3:low\nB,Depot,${day},Test,CAP:3:high`,
-);
+const pair = {
+	...load("cap,Foil,4", `${row}CAP:3:low\nB,Depot,${day},Test,CAP:3:high`),
+	fleet: [t, u],
+};
 const summary = (x) => scoped(x, scope).summary;
 test("v1 shared CSV, fixed oracle and intentional scoring difference", () => {
 	const source = (f) => readFileSync(`tests/shared/${f}.csv`, "utf8");
@@ -45,7 +45,7 @@ test("v1 shared CSV, fixed oracle and intentional scoring difference", () => {
 				return r;
 			}, {});
 	assert.deepEqual(sum("STAGE"), v1.stage);
-	assert.deepEqual(sum("PICK_UP"), v1.pickup);
+	assert.deepEqual(sum("SOURCE"), v1.pickup);
 	assert.deepEqual(Object.keys(sum("REORDER")), v1.reorder);
 	assert.equal(result.ready, 0);
 	assert.deepEqual(
@@ -56,7 +56,7 @@ test("v1 shared CSV, fixed oracle and intentional scoring difference", () => {
 test("4 units for 6, order-independent, edits and reset", () => {
 	const plan = allocate(pair);
 	assert.deepEqual(
-		plan.jobs.map((j) => [j.id, j.stage, j.pickup]),
+		plan.jobs.map((j) => [j.id, j.stage, j.gap]),
 		[
 			["A", 1, 2],
 			["B", 3, 0],
@@ -75,7 +75,10 @@ test("4 units for 6, order-independent, edits and reset", () => {
 			date: j.id === "A" ? "2026-12-29" : day,
 		})),
 	};
-	assert.equal(allocate(changeJob(later, "A", t, "high")).jobs[1].stage, 1);
+	assert.throws(() => allocate(later), /departure day/);
+	assert.equal(allocate(later, "2026-12-29").jobs[0].stage, 3);
+	assert.equal(scoped(later, scope).jobs[0].stage, 3);
+	assert.equal(allocate(changeJob(pair, "A", t, "high")).jobs[1].stage, 1);
 });
 test("two trucks share one shop, filters do not release hidden reservations", () => {
 	const x = changeCount(changeJob(pair, "B", u), "Shop", "cap", "Foil", 2);
@@ -125,7 +128,7 @@ test("partial, absent, empty, unconfirmed", () => {
 	);
 	assert.deepEqual(
 		s.actions.filter((a) => a.sku === "Z").map((a) => a.kind),
-		["PICK_UP", "REORDER"],
+		["SOURCE", "REORDER"],
 	);
 	assert.equal(s.short, 4);
 	assert.equal(summary(load("", `${row}C:2`)).short, 2);
@@ -197,11 +200,48 @@ test("packet roundtrip, stale and corrupt data rejected", () => {
 	assert.deepEqual(verifyPacket(json, pair, true), p);
 	for (const bad of [
 		"{",
-		json.replace("departure/2", "departure/1"),
+		json.replace("departure/3", "departure/1"),
 		json.replace("STAGE", "WRONG"),
 		json.replace('"stage":4', '"stage":6'),
 	])
 		assert.throws(() => verifyPacket(bad, pair, true));
 	assert.throws(() => verifyPacket(json, changeJob(pair, "A", u), true));
 	assert.throws(() => verifyPacket(json, pair, false));
+});
+test("one day, eight vehicles, one shop and distinct external action", () => {
+	const fleet = Array.from({ length: 8 }, (_, i) => `Van ${i + 1}`);
+	const x = {
+		...pair,
+		fleet,
+		stock: [
+			{ ...pair.stock[0], count: 1, place: fleet[7] },
+			{ ...pair.stock[0], count: 1, place: "Shop" },
+		],
+		jobs: pair.jobs.map((j, i) => ({
+			...j,
+			truck: fleet[7],
+			date: i ? "2026-12-29" : day,
+		})),
+	};
+	const s = summary(x);
+	assert.deepEqual(
+		s.actions.map((a) => [a.kind, a.quantity]),
+		[
+			["STAGE", 1],
+			["PICK_UP", 1],
+			["SOURCE", 1],
+			["REORDER", null],
+		],
+	);
+	assert.deepEqual([s.jobs, s.stage, s.pickup, s.short], [1, 1, 1, 1]);
+	assert.throws(
+		() => allocate({ ...x, fleet: [...fleet, "van 8"] }, day),
+		/Duplicate/,
+	);
+	assert.throws(() => changeJob(x, "A", "UNKNOWN"), /Unknown/);
+	assert.throws(() => allocate({ ...x, fleet: ["Shop"] }, day));
+	assert.equal(
+		scoped(x, { date: "2026-12-29", truck: "Van 8" }).summary.stage,
+		1,
+	);
 });
