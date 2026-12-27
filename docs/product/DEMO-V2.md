@@ -1,6 +1,6 @@
 # Truck Ready V2 — demo product contract
 
-**Proposed release candidate scope, not shipped capability.** Revamp the product into the field-service team's pre-departure command center. Show an owner why a truck is not ready and give the technician a useful plan before leaving the shop. The demo should feel like a real professional operations product; it must do real calculations, not simulate buttons or hardcode success. The first buyer hypothesis remains a small independent HVAC shop. Production/field validation has not occurred.
+**Implemented local demo scope.** See [the verification receipt](../verification/FOUNDRY-001.md) for the tested boundary. The field-service team can inspect pre-departure constraints and take a plan offline. The first buyer hypothesis remains a small independent HVAC shop. Production and field validation have not occurred.
 
 ## Experience
 

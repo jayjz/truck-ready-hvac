@@ -1,6 +1,30 @@
 # Truck Ready HVAC
 
-> **Foundry V2 demo kickoff (2026-12-26):** current implementation remains the rehabilitated v1 below. The new browser-first edition is a proposed bounded product revamp, not implemented or deployed by this documentation commit. Start with [AGENTS.md](AGENTS.md), [MEMORIES.md](MEMORIES.md), [PLANS.md](PLANS.md), and [the V2 demo contract](docs/product/DEMO-V2.md). Replace this status only with verified implementation evidence. The historical commercial stocking research is not an actionable equipment catalog.
+**Truck Ready V2 by JaySystems** is a local, browser-first dispatch demo. Select a truck, trace each shortage to a work order, try a stock change and take a reviewed checklist offline. It starts with fictional jobs. Use synthetic files only. Nothing is ordered or deployed.
+
+## Launch V2
+
+From the repository root in PowerShell with Node 25 and npm 11, run the following. On other systems use `npm` in place of `npm.cmd`.
+
+```powershell
+Set-Location web
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd run build
+npm.cmd run preview
+```
+
+Open [the local board](http://127.0.0.1:4173/#dispatch). The static root is `web/dist/`. Keep the preview terminal running until you finish, then press Ctrl+C. No account or Python installation is required to run the web demo. Verification uses the isolated v1 environment for live parity.
+
+## 90-second walkthrough
+
+1. **0–20 seconds** — On July 28 at North depot, four of seven jobs have every unit on their assigned truck. Select Truck 01. Maple Court needs three dual run capacitors. Stage one and collect two from the shop.
+2. **20–45 seconds** — Select the pencil beside the capacitor, change on hand to 3 and apply the scenario. Ready jobs on Truck 01 rise from 1/3 to 2/3. Pickup falls from three units to one. Reset the scenario.
+3. **45–65 seconds** — Select Willow Hall. Harbor Point already holds one belt. Search `BLT-48` in Stock & demand to inspect the remaining shop reservation.
+4. **65–90 seconds** — Open Packet, check review lines, then save JSON or use Offline copy. Open the downloaded HTML without a connection and print. Checkmarks record review only. Reload restores the demo.
+
+[Technical receipt and screenshots](docs/verification/FOUNDRY-001.md) · [Allocation and boundaries](docs/ARCHITECTURE.md) · [Import contract](docs/CSV_FORMAT.md) · [Mission](docs/operations/FOUNDRY-001.md)
+
+## V1 reference
 
 Truck Ready turns scheduled jobs and truck stock into a pre-departure checklist. It shows what to stage, what to pick up, and which required parts to reorder. Download the checklist as JSON or a printable PDF for use offline.
 

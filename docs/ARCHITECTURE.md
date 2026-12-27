@@ -1,6 +1,30 @@
 # Architecture
 
-> The architecture below describes the rehabilitated v1 runtime at the pinned base. The proposed **separate browser-first V2 demo** has its own [product and architecture contract](product/DEMO-V2.md) and [verification gates](verification/DEMO-GATES.md). Preserve v1; update with verified V2 implementation and explicitly document semantic differences before a candidate is called ready.
+## V2 static browser edition
+
+React and TypeScript live under `web/`. Vite emits `dist/` with local typefaces, SVGs, icons, styles and script. The three hash views share one memory-only plan. No remote state, telemetry, service worker, supplier calls or equipment catalog. The North and South demo depots are independent fixtures. Changing depot starts its baseline. Reload discards imports, changes and reviews. The board assumes one complete stock snapshot across all loaded dates. A future pilot needs separate authorization, data controls and workflow validation.
+
+| Path in web/src | Contract |
+|---|---|
+| fixtures/demo.ts, csv.ts | Synthetic day or explicitly scoped CSV pair. Browser file reads with fatal UTF-8 decoding. No merge or sample fallback. |
+| domain/model.ts | Strict `truck-ready/input/2` validator. One depot, source, jobs and stock. Immutable count replacement, assignment, urgency and review scenarios. |
+| domain/engine.ts | Pure allocation, bins, states, summaries and per-line actions. One result feeds all views. |
+| main.tsx, board.tsx, forms.tsx | Routing, session state, dispatch projection, inventory and modal validation. |
+| packet.ts, departure.tsx | Versioned JSON, review state, browser print and standalone HTML. Input text is rendered as text. The HTML copy serializes the rendered checklist with inert review marks and a deny-by-default content policy. |
+
+### Reservation and reporting rules
+
+- Aggregate stock by location and trimmed uppercase SKU, first row supplies metadata. For each confirmed part line, sort critical, high, medium, low, then ascending ISO date, normalized job ID in code-unit order, original line index. Time controls display only. This means tomorrow's critical need can outrank today's low need. No replenishment or truck sharing is assumed.
+- Reserve from the assigned truck, then reserve the remaining need at the shop. For each line, need = stage + pickup and pickup = shop + unresolved supply. Each location has on hand = allocated + free. A truck's unmet column feeds shop demand. Summing both unmet columns would double count. Absent listings provide no allocatable units. Missing files and invalid fields block import.
+- The day and truck scope projects the allocated plan for summary and export. Additional technician, highest line urgency and state filters only narrow schedule rows. Stock shows all locations and dates in the depot. Changing a count replaces the aggregate at exactly one location. Scenarios stay separate from the base. Scope or input changes clear review marks.
+- Ready jobs have all required units on truck. Partial jobs have some, not ready jobs have none. Unresolved generic lists remain in the job denominator but reserve nothing until explicitly reviewed. No jobs yields no score or packet. Any unresolved job in packet scope blocks export. V1 scores distinct fully stocked SKUs in aggregate and checks jobs against a reusable snapshot. On the paired fixture both engines stage four CAP and one FUSE, need two CAP and two BELT, and suggest BELT review. V1 scores 0.33 and calls B ready. V2 allocates three CAP to A first, leaving only one for B. Neither job is ready.
+- For active demand at or below a truck's original reorder point, or absent there, flag reorder per related line. V2 omits v1's speculative order quantity. Estimated USD covers only unsourced units with prices from the truck or shop listing, rounded to cents per unit. Display the priced unit count over total short units. Unknown prices remain null. No order, repair or compatibility conclusion follows.
+
+### Departure JSON
+
+`truck-ready/departure/2` carries UTC snapshot time (`generatedAt`), source, depot, scenario flag, day/truck scope, selected jobs with part origins and allocation lines, summary, reviewed action keys and notice. Actions specify job, tech, truck, SKU, name, urgency, reason and quantity. STAGE and PICK_UP carry positive units. REORDER has null quantity. Stable review keys are job ID, original line index and action separated by pipes. The verifier accepts the serialized field order against a supplied matching source snapshot. It checks arithmetic and structure, provides no authentication, and never imports reports into inventory. Only downloaded HTML and browser-saved PDF are intended for offline reading and printing.
+
+## V1 reference
 
 Truck Ready compares one current stock snapshot with the parts needed for submitted jobs. It produces a checklist for staging, pickup, and reorder, then renders that same checklist as JSON and PDF.
 

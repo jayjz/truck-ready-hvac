@@ -27,3 +27,7 @@ web/tests/domain.test.mjs and tests/shared under web, 7 passed, no skips. Python
 ## 2026-12-26 20:59 ET | b64874f752d5d070045944df5018a023ad0d4c58 | UI and exports verified
 
 web/tests/journey.spec.mjs passed 3/3 on loopback production preview, zero skips. Reviewed actual print rendering, offline HTML and PDF output, hostile-text CSV, scenario changes and resets. npm audit reported zero findings. Next lock build evidence and rerun all gates.
+
+## 2026-12-26 21:03 ET | 2a1393a1d246d2a789247f0693f65fd2f2db4ec7 | packaging verified
+
+Clean static build, 8 domain checks and all 3 browser cases passed. Synthetic captures in docs/verification/foundry-001/. ZIP SHA256 24cbaae7c1eb552fa1f1ef54cf2087329df97473361fc69be7450c8acce5fdcb. Pending final revision check and remote comparison.

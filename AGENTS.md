@@ -23,6 +23,10 @@ Build a distinctive, useful pre-departure control center for an independent HVAC
 4. Keep source and documentation synchronized; record the actual launch/build commands. Make small coherent commits after verified checkpoints, no force push. Verify exact final feature SHA and report test exit codes/skips, screenshots and artifact digests. A green test is not an editorial or deployment decision.
 5. Do not stop after a plan, boilerplate or screenshots alone. Finish the authorized demo or return the exact remaining blocker. No fabricated results. Update [MEMORIES.md](MEMORIES.md) and [PLANS.md](PLANS.md) before handoff.
 
+## V2 local verification
+
+Keep the v1 dev environment in the repository's .venv for the paired oracle. Run `python scripts/verify_foundry.py` at root for ancestry, preservation, manifest and binary replay. In web/ use Node 25, `npm ci --ignore-scripts --no-audit --no-fund`, `npm audit`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run digest` and `npm run test:e2e`. Install matching Playwright Chromium inside web/.browsers as described in [the receipt](docs/verification/FOUNDRY-001.md). The browser suite starts the production preview at loopback port 4173. Stop any manual preview before the suite. Keep generated artifacts in ignored output directories except reviewed synthetic screenshots. Package with `python scripts/package_foundry.py` from root after verification.
+
 ## Existing v1 verification (Python 3.11–3.13)
 
 From an isolated environment, install `python -m pip install -c constraints/dev.txt -e ".[dev]"` and run `python -m pip check`, `ruff check app.py src tests scripts/research`, `ruff format --check app.py src tests scripts/research`, `mypy src app.py`, `pytest -v --cov=truck_ready --cov-report=term-missing`, and `python scripts/research/validate_datasets.py`. Run the canonical research replay and compare against its archived output without normalizing away drift. The v2 contract defines separate web tests and browser gates. Use observed version-matched framework docs and test tools; no dependency churn for its own sake.

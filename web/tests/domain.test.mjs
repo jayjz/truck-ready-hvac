@@ -139,6 +139,7 @@ test("partial, absent, empty, unconfirmed", () => {
 });
 test("CSV syntax, row positions, UTF-8, IDs and validation boundaries", async () => {
 	const good = `${row}C:1`;
+	assert.throws(() => importCSV(undefined, jobs + good, t, t), /both/);
 	for (const bad of ["", "-1", "0.5", "1e2", "Infinity", "99999999999"])
 		assert.throws(() => load(`C,Cap,${bad}`, good), /row 2/);
 	for (const bad of ["C:0", "C:", ";", "C:2:fast", "C:1:high:low", ":2"])
@@ -176,6 +177,19 @@ test("CSV syntax, row positions, UTF-8, IDs and validation boundaries", async ()
 		{ ...pair, stock: [{ ...pair.stock[0], count: NaN }] },
 	])
 		assert.throws(() => allocate(bad));
+});
+test("documented v1 samples stay advisory until confirmed", () => {
+	const sample = (file) => readFileSync(`../data/samples/${file}.csv`, "utf8");
+	const x = importCSV(sample("inventory"), sample("jobs"), t, t);
+	assert.equal(x.stock.length, 10);
+	const plan = scoped(x, { date: "2026-07-28", truck: t });
+	assert.equal(plan.summary.unresolved, 3);
+	assert.equal(plan.summary.short, 1);
+	assert.equal(plan.summary.stage, 4);
+	assert.equal(plan.summary.estimatedUSD, 185);
+	assert.throws(() =>
+		packet(x, { date: "2026-07-28", truck: t }, false, [], time),
+	);
 });
 test("packet roundtrip, stale and corrupt data rejected", () => {
 	const p = packet(pair, scope, true, ["B|0|STAGE"], time);

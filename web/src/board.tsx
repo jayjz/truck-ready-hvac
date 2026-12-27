@@ -39,16 +39,12 @@ export function Overview({ summary: s }: { summary: Plan["summary"] }) {
 					)}
 				</strong>
 				<div className="track">
-					{Array.from({ length: Math.min(s.jobs, 24) }, (_, i) => i + 1).map(
-						(n) => (
-							<i
-								key={n}
-								className={
-									n <= (s.ready / s.jobs) * Math.min(s.jobs, 24) ? "filled" : ""
-								}
-							/>
-						),
-					)}
+					{Array.from(
+						{ length: s.jobs <= 24 ? s.jobs : 0 },
+						(_, i) => i + 1,
+					).map((n) => (
+						<i key={n} className={n <= s.ready ? "filled" : ""} />
+					))}
 				</div>
 			</div>
 			<div>

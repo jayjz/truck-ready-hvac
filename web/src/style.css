@@ -487,6 +487,8 @@ h2 {
 	letter-spacing: -0.3px;
 }
 .fleet span:last-child {
+	overflow-wrap: anywhere;
+	min-width: 0;
 	font-size: 13px;
 	color: #e4ecf0;
 }
@@ -640,6 +642,7 @@ fieldset {
 	margin-bottom: 15px;
 }
 .packet {
+	overflow-wrap: anywhere;
 	max-width: 930px;
 	margin: auto;
 }

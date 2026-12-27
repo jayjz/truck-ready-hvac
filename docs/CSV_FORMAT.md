@@ -1,4 +1,18 @@
-# CSV Format for Pilots
+# CSV v1 and V2 browser import
+
+## V2 adapter
+
+Use **Import CSV** with fictional data only. Select both files, one inventory location (a truck or Shop) and one truck for all jobs. Import replaces the depot snapshot in memory. Errors leave the import dialog open with export unavailable. Correct the files or dismiss the dialog to return to the unchanged prior plan. No file names are retained in packets.
+
+V2 reads the v1 column names, BOM syntax, UTF-8 BOM, quoted fields and optional columns described below. The following differences are explicit for this demo.
+
+- Resolve free-form dates to real YYYY-MM-DD calendar dates before import. V1 continues to allow arbitrary nonblank dates. V2 ignores notes, category and extra named columns, and shows missing technicians as Unassigned. No schedule time is inferred.
+- Each file is limited to 10,000,000 bytes and 5,001 records including the header. Up to 500 jobs, 100 parts per job and 5,000 stock rows. No duplicate or blank headers. IDs and SKUs start with a letter or digit and accept letters, digits, spaces, slash, dot, underscore and dash. Text labels are trimmed and limited to 180 characters. Job IDs must be unique after uppercase normalization. Duplicate stock rows at the same location are summed.
+- Counts and reorder points use unsigned decimal integers through 999999. Required quantities start at 1. Reorder point defaults to 5. A missing unit price stays unknown. Enter nonnegative decimal USD through 999999. The browser reports the first failing row or file condition.
+- A supplied empty inventory declares no stock. Empty jobs prevent export. Blank BOMs display v1 job-type suggestions without reservations. Review the generic quantities through Edit job to include them in a scenario. An entered list is never proof of equipment fit.
+- [Shared inventory](../web/tests/shared/inventory.csv) and [jobs](../web/tests/shared/jobs.csv) exercise competition. Select Truck 01 for both. The original sample pair below also imports, with three lists requiring review.
+
+## V1 reference
 
 The app reads two UTF-8 CSV files, with or without a byte-order mark. Use one header row per file. Header names are case-insensitive, surrounding spaces are trimmed, and spaces in header names are treated as underscores. Named extra columns are ignored. Each upload accepts up to 10 MB.
 

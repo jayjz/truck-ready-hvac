@@ -49,7 +49,12 @@ export function Modal({
 	);
 }
 export type Editor =
-	{ job: Job } | { item?: Pick<Item, "place" | "sku" | "name" | "count"> };
+	| { job: Job }
+	| {
+			item?: Pick<Item, "place" | "sku" | "name" | "count"> & {
+				absent: boolean;
+			};
+	  };
 export function Edit({
 	editor,
 	input,
@@ -162,7 +167,10 @@ export function Edit({
 							name="count"
 							required
 							inputMode="numeric"
-							defaultValue={item?.count}
+							placeholder={
+								item?.absent ? "No listing — enter a count" : undefined
+							}
+							defaultValue={item?.absent ? undefined : item?.count}
 						/>
 					</label>
 				</>
