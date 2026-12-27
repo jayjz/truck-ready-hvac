@@ -31,3 +31,7 @@ web/tests/journey.spec.mjs passed 3/3 on loopback production preview, zero skips
 ## 2026-12-26 21:03 ET | 2a1393a1d246d2a789247f0693f65fd2f2db4ec7 | packaging verified
 
 Clean static build, 8 domain checks and all 3 browser cases passed. Synthetic captures in docs/verification/foundry-001/. ZIP SHA256 24cbaae7c1eb552fa1f1ef54cf2087329df97473361fc69be7450c8acce5fdcb. Pending final revision check and remote comparison.
+
+## 2026-12-26 21:04 ET | 5fa4329532cef86b88ab4335d91942f779098464 | TECH_PASS local candidate
+
+[Technical receipt](docs/verification/FOUNDRY-001.md) and exports/foundry-sha256.txt identify tested source and packaged head. All required exits 0, Python 57 passed (97%), web 8 passed, Chromium 3 passed, no skips. Static manifest SHA256 0c4cd3c6a5ac1d17f5e16b3ef45e1ff0381b7e05c31e76ff1081df16a0e1e980. No pilot or hosting evidence. Next review a synthetic dispatcher-to-technician handoff with the owner.

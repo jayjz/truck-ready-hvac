@@ -10,7 +10,7 @@ Maintain this document as a living plan. After each phase record actual commit, 
 | 1 - Domain and contract | V2 typed normalized jobs, stock locations, demand allocations, shortage reasons, deterministic scenario/edit behavior | Independent expected-output fixtures, capacity conservation and v1 common-case parity | Verified |
 | 2 - Flagship UX | Complete responsive field/service-manager journey with coherent design and working controls | Actual 3-viewport navigation, import and dispatch flows | Verified |
 | 3 - Exports and resilience | Review/staging checklist, offline JSON/print, local-only data boundaries, truthful invalid/empty state handling | Actual downloads and print, reload, malformed input and zero-stock tests | Verified |
-| 4 - Hardening and candidate | Dependency review, reproducible static build, docs, screenshots, demo script, review receipt | All required gates or explicit TECH_FAIL; feature commit and non-force remote verification if allowed | Packaging |
+| 4 - Hardening and candidate | Dependency review, reproducible static build, docs, screenshots, demo script, review receipt | All required gates or explicit TECH_FAIL; feature commit and non-force remote verification if allowed | Verified locally |
 
 ## Progress / decision log
 
@@ -37,3 +37,7 @@ Domain checkpoint b64874f. Integrated dispatch, truck and depot scopes, stock de
 ### 2026-12-26 21:03 ET · Phase 4 packaging
 
 UI and export checkpoint 2a1393a. Clean npm ci, advisory query, lint, types, 8 tests (added actual sample pair), build, digest and 3 browser journeys exit 0. Edited absent listings require a count. Local assets, notices and deterministic ZIP. Preserved v1 and checked all 15 Git manifest digests. Next bind receipt to exact runtime revision and verify clean final head.
+
+### 2026-12-26 21:04 ET · Phase 4 verified
+
+Runtime candidate 5fa4329532cef86b88ab4335d91942f779098464. [Receipt](docs/verification/FOUNDRY-001.md) records ordered commands, evidence and limitations. Fresh web reinstall and all local gates exit 0, no skips. Rebuilt static manifest, ZIP and all captures match. The receipt-only handoff revision is recorded in exports/foundry-sha256.txt by the final verification. Publication is restricted to the feature ref. No PR, main update, hosting or DNS. Next eligible iteration is the owner-reviewed synthetic handoff.
