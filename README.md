@@ -1,10 +1,21 @@
 # Truck Ready HVAC
 
-**Truck Ready V2 by JaySystems** is a local, browser-first dispatch demo. Select a truck, trace each shortage to a work order, try a stock change and take a reviewed checklist offline. It starts with fictional jobs. Use synthetic files only. Nothing is ordered or deployed.
+**Truck Ready V2 by JaySystems** helps a dispatcher check which jobs have all parts on board, which parts to collect at the shop and which still need a supplier. Customer Zero is a local pilot candidate. The opening board is fictional.
 
-## Launch V2
+## Open the offline kit
 
-From the repository root in PowerShell with Node 25 and npm 11, run the following. On other systems use `npm` in place of `npm.cmd`.
+Extract `exports/truck-ready-customer-zero.zip` and open **Truck-Ready.html** in a current Chromium browser. No server, account or connection is required. The ZIP is a local build output. The four [practice files](web/public/customer-zero/) and [quick start](web/public/START-HERE.txt) are in the repository.
+
+1. Choose **New plan** and select all four practice documents. Check the file summaries.
+2. Choose **Set up fleet**, name the depot Northwind Air and verify all eight truck names.
+3. Choose **Review rows**. Check the 20 lines against the originals. Correct any errors, confirm the review and choose **Create plan**.
+4. On December 28, 2026 expect 5 of 8 jobs ready, 13 units to stage, 3 at the shop and 2 still to source. Select Van 08, open **Packet** and save an **Offline copy**. This copy is a read-only checklist. Keep the app HTML for future plans.
+
+Each day starts from the same counts. Recount before planning another departure. Reload discards session data. Protect exported files separately. Neither orders nor equipment compatibility are verified.
+
+## Build from source
+
+From the root in PowerShell with Node 25 and npm 11, run the following. Use `npm` on other platforms.
 
 ```powershell
 Set-Location web
@@ -13,16 +24,7 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-Open [the local board](http://127.0.0.1:4173/#dispatch). The static root is `web/dist/`. Keep the preview terminal running until you finish, then press Ctrl+C. No account or Python installation is required to run the web demo. Verification uses the isolated v1 environment for live parity.
-
-## 90-second walkthrough
-
-1. **0–20 seconds** — On July 28 at North depot, four of seven jobs have every unit on their assigned truck. Select Truck 01. Maple Court needs three dual run capacitors. Stage one and collect two from the shop.
-2. **20–45 seconds** — Select the pencil beside the capacitor, change on hand to 3 and apply the scenario. Ready jobs on Truck 01 rise from 1/3 to 2/3. Pickup falls from three units to one. Reset the scenario.
-3. **45–65 seconds** — Select Willow Hall. Harbor Point already holds one belt. Search `BLT-48` in Stock & demand to inspect the remaining shop reservation.
-4. **65–90 seconds** — Open Packet, check review lines, then save JSON or use Offline copy. Open the downloaded HTML without a connection and print. Checkmarks record review only. Reload restores the demo.
-
-[Technical receipt and screenshots](docs/verification/FOUNDRY-001.md) · [Allocation and boundaries](docs/ARCHITECTURE.md) · [Import contract](docs/CSV_FORMAT.md) · [Mission](docs/operations/FOUNDRY-001.md)
+Open [local dispatch](http://127.0.0.1:4173/#dispatch) and stop preview with Ctrl+C. The build also creates `web/dist/Truck-Ready.html`. The [qualification receipt](docs/verification/FOUNDRY-002.md) covers verification, packaging, screenshots and deployment readiness. See [allocation](docs/ARCHITECTURE.md) and [supported layouts](docs/CSV_FORMAT.md). The [original demo receipt](docs/verification/FOUNDRY-001.md) records earlier behavior.
 
 ## V1 reference
 

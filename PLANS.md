@@ -14,6 +14,8 @@
 
 2026-12-27 07:48 ET · Phase 3. Resumed at bbc61e5 with four packaging edits. Inlined the PDF worker and hash-pinned app. Corrected the harness to allow local file navigation while monitoring the standalone resource list. Rejected conflicting quantity labels, over-limit CSV prefixes and duplicate sheet/row references. Added START-HERE and a repeatable six-file ZIP. Clean npm checks, 11 domain and 17 Chromium cases, 57 Python tests and archive comparisons all exit 0. Reviewed mobile and desktop images. Next bind the receipt to source, rerun at handoff and compare GitHub tips.
 
+2026-12-27 07:51 ET · Local qualification complete at 73491019a5e7e93c020bca9071cab2c65435e6ef. [Receipt](docs/verification/FOUNDRY-002.md) covers reproduction, seven captures, privacy scope, digest and the unexecuted Vercel checklist. Customer kit rebuilt with identical ZIP digest. Handoff verification binds the exact feature HEAD to exports/customer-zero-sha256.txt. Publish only after rerunning the gates. No deployment or DNS. Next eligible work is one uncoached synthetic dispatcher handoff.
+
 ## Historical plan
 
 Previous mission: [FOUNDRY-001](docs/operations/FOUNDRY-001.md). Target: locally runnable, deployable-but-not-deployed static demo. The product contract [DEMO-V2](docs/product/DEMO-V2.md) is normative for this mission. The [verification gates](docs/verification/DEMO-GATES.md) define evidence. Preserve previous research and the existing v1 runtime.

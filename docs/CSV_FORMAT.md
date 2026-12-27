@@ -1,8 +1,25 @@
-# CSV v1 and V2 browser import
+# Document intake and CSV v1
 
-## V2 adapter
+## Customer Zero guided review
 
-Use **Import CSV** with fictional data only. Select both files, one inventory location (a truck or Shop) and one truck for all jobs. Import replaces the depot snapshot in memory. Errors leave the import dialog open with export unavailable. Correct the files or dismiss the dialog to return to the unchanged prior plan. No file names are retained in packets.
+Choose **New plan**. The [sample documents](../web/public/customer-zero/) exercise all four formats together. Every recognized row is editable before use. Missing fields require correction or deliberate exclusion. You can assign missing locations in bulk. Shop is shared and cannot receive jobs. Supply at least one unique truck and one job, plus inventory or an explicit declaration of no stock. Review once more after adding or removing files, which reloads all rows.
+
+| Source | Supported input |
+|---|---|
+| Inventory | One record per location and SKU. Part number, description, whole quantity on hand, location. Optional decimal USD unit cost and whole reorder point. |
+| Work | Work order, site, service, service date, truck and one SKU with positive quantity per line. Repeat the same ID and matching details for distinct SKUs or use a single parts list like `A:2:high;B:1`. Optional technician, start time and priority. Missing priority defaults to medium. |
+| CSV | UTF-8, comma separated, quoted fields, up to 5,002 records including title, header and blanks. |
+| XLSX | Visible values-only worksheets with named columns, up to 80 columns. Standard short Excel dates with the 1900 calendar or text dates. No formulas, hidden rows, merged cells or custom numeric formats. |
+| DOCX | Simple unmerged tables or one record with one labelled field per paragraph. No tracked insertions, drawings or fields. |
+| PDF | Up to 30 pages. Selectable horizontal text with left-aligned columns or one labelled record per page. Scans, forms, attachments, overlapping or wrapped columns are unsupported. |
+
+Choose separate tables for counts and work. A table may have one title above the headers. Plain labelled fields use a heading followed by a colon and value. The [heading list](../web/src/intake/review.ts) recognizes common aliases. Extra unmapped table columns generally drop out. Check all fields against the original. Ambiguous headings and conflicting quantity roles block intake. Use YYYY-MM-DD and optional HH:MM. Review does not infer counts or job parts. Duplicate location and SKU pairs, repeated job parts and conflicting work order details require resolution. No automatic equipment fit checks.
+
+Limit 20 files with distinct names, 5,000,000 bytes per file, 5,000 total data rows, 500 jobs and 100 parts per job. Office archives are bounded to 256 entries, 16 MB expanded and 6 MB per entry. Links to external files, macros and encrypted files are unsupported. Keep approved documents local. Counts, privacy and fit remain the dispatcher's responsibility.
+
+## V2 adapter for the original pair
+
+Choose **New plan** then **Use the original CSV v1 pair**. Select both files, one inventory location (a truck or Shop) and one truck for all jobs. Import replaces the depot snapshot in memory. Errors leave the import dialog open with export unavailable. Correct the files or dismiss the dialog to return to the unchanged prior plan. No file names are retained in packets.
 
 V2 reads the v1 column names, BOM syntax, UTF-8 BOM, quoted fields and optional columns described below. The following differences are explicit for this demo.
 

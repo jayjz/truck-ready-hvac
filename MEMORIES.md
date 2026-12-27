@@ -47,3 +47,7 @@ web/tests/customer.spec.mjs exercised four documents offline, eight vehicles, co
 ## 2026-12-27 07:48 ET | bbc61e552f31ae5f235e04ee870dfc48ba103780 | portable qualification
 
 web/tests/customer.spec.mjs checks an isolated copy offline and observes requests during online and offline intake. All four formats, corrected rows, 8 vehicles, 5/8 ready and split supply passed. exports/truck-ready-customer-zero.zip SHA256 dfd08821299309dd9b14147fd115b2351c2146d2b7d3f0570acb891d82eed4f1. Real customer usability and hosting untested. Next verify the committed handoff.
+
+## 2026-12-27 07:51 ET | 73491019a5e7e93c020bca9071cab2c65435e6ef | TECH_PASS local synthetic candidate
+
+[FOUNDRY-002 receipt](docs/verification/FOUNDRY-002.md). Clean web install, 11 domain, 17 Chromium, 57 Python, no skips, exits 0. Offline app SHA256 6321e1bbbe5b09c55520ad8d694fc358e9f779e999fa1ae8c5a1451bb3d97e80. No post-selection requests in the observed journeys. Handoff SHA in exports/customer-zero-sha256.txt after packaging. Hosting and human usability remain unverified. Next observe one uncoached dispatcher using the synthetic kit.
