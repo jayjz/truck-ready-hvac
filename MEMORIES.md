@@ -19,3 +19,7 @@ Date (ET) | exact starting/final SHA | status (verified / partial / blocked) | c
 ## 2026-12-26 20:47 ET | 5680f9702ea191861b5f5cb7f66e6ef636554863 | baseline verified
 
 Windows 3.12.15, 57 passed, 0 skipped, 97% package coverage. All gates exit 0 after temp-directory recovery (PLANS phase 0). Raw Windows replay equals docs/research/verification/scenario-results.json SHA256 1306102c9d74245aea21a946145f567c0cbe97ed73e38664baa2e3dbeb275ee9. Next prove shared allocations and v1 parity.
+
+## 2026-12-26 20:50 ET | 913e32684e80dc9a803d78d92f81e4470a92f5c0 | domain verified
+
+web/tests/domain.test.mjs and tests/shared under web, 7 passed, no skips. Python and TS agree on stage and pickup. Only v1 calls B ready on the shared pair. UI, offline and dependency gates still open.
