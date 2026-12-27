@@ -12,6 +12,8 @@
 
 2026-12-26 21:40 ET · Phase 2. 5376717 domain checkpoint. Implemented guided browser parsing, assignment, review and explicit plan replacement. PDF.js 6.5.438 and zip.js 2.29.0 pinned. Fixed duplicate name deletion clearing valid truck rows, and bundled images and fonts to keep post-selection requests at zero. Browser 11/11 exit 0, including malformed, ambiguous and incomplete controls per format. Next portable package and final qualification.
 
+2026-12-27 07:48 ET · Phase 3. Resumed at bbc61e5 with four packaging edits. Inlined the PDF worker and hash-pinned app. Corrected the harness to allow local file navigation while monitoring the standalone resource list. Rejected conflicting quantity labels, over-limit CSV prefixes and duplicate sheet/row references. Added START-HERE and a repeatable six-file ZIP. Clean npm checks, 11 domain and 17 Chromium cases, 57 Python tests and archive comparisons all exit 0. Reviewed mobile and desktop images. Next bind the receipt to source, rerun at handoff and compare GitHub tips.
+
 ## Historical plan
 
 Previous mission: [FOUNDRY-001](docs/operations/FOUNDRY-001.md). Target: locally runnable, deployable-but-not-deployed static demo. The product contract [DEMO-V2](docs/product/DEMO-V2.md) is normative for this mission. The [verification gates](docs/verification/DEMO-GATES.md) define evidence. Preserve previous research and the existing v1 runtime.

@@ -43,3 +43,7 @@ web/tests/domain.test.mjs 9/9 and typecheck exit 0. Selected day isolation, arbi
 ## 2026-12-26 21:40 ET | 5376717974d86fef749d12ee39acc7270b188994 | guided intake verified
 
 web/tests/customer.spec.mjs exercised four documents offline, eight vehicles, corrected site, reviewed counts and JSON across three sizes. Northwind first day 5/8 ready, 13 staged, 3 shop, 2 external. Next harden boundaries, test portable delivery and package.
+
+## 2026-12-27 07:48 ET | bbc61e552f31ae5f235e04ee870dfc48ba103780 | portable qualification
+
+web/tests/customer.spec.mjs checks an isolated copy offline and observes requests during online and offline intake. All four formats, corrected rows, 8 vehicles, 5/8 ready and split supply passed. exports/truck-ready-customer-zero.zip SHA256 dfd08821299309dd9b14147fd115b2351c2146d2b7d3f0570acb891d82eed4f1. Real customer usability and hosting untested. Next verify the committed handoff.

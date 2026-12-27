@@ -1,0 +1,51 @@
+TRUCK READY     /     JaySystems
+Plan tomorrow's truck loads
+
+1   Open Truck-Ready.html in a current desktop Chrome or Edge browser.
+    Extract the ZIP first. No sign-in or internet is needed. The opening
+    board uses fictional jobs. Choose New plan to replace them.
+
+2   Choose documents. For a practice run, open the customer-zero folder
+    and select all four files together. You can also add them one at a time.
+
+    service-schedule.csv   Scheduled work, including a two-part job
+    dispatch-tickets.pdf   Two more calls, one per page
+    van-counts.xlsx        Counts on eight trucks
+    shop-count.docx        Stock available for pickup
+
+3   Choose Set up fleet. Enter Northwind Air for the depot. Check Van 01
+    through Van 08. Shop is shared inventory. Add or rename trucks here.
+    Assign any blank locations only if you know where the parts are.
+
+4   Choose Review rows. Use the arrows to compare each line with its source.
+    Fix highlighted fields or exclude a line only if it should be left out.
+    Expect 8 trucks, 9 jobs across two dates and 10 inventory rows.
+    Confirm your review and choose Create plan.
+
+5   On December 28, 2026 choose All trucks. Five of eight jobs have all
+    parts on board. Stage 13 units, collect 3 from the shop and find 2
+    elsewhere. Choose Van 08 and open Packet. It needs two filters at the
+    shop and one elsewhere. A reorder flag adds no units to that shortage.
+
+6   Save an Offline copy for the technician or print the packet. Checkmarks
+    record review only. Neither a checkmark nor Ready confirms equipment
+    fit or authorizes a purchase or repair. December 29 starts with the
+    same source counts. Recount before planning a different day.
+
+USING OTHER FILES
+
+Use a private device and approved files. Keep files and downloaded packets
+out of shared or synced folders. Reload clears the working plan. Downloads
+remain on your device. Keep the originals for your next session.
+
+Use count sheets with part number, name, quantity and truck or Shop.
+Use work orders with ID, site, service, date, truck, part and required
+quantity. Enter dates as YYYY-MM-DD and optional times as HH:MM (24 hour).
+One row per part is easiest. Supply whole quantities and verify every match.
+
+Choose plain comma-separated CSV, values-only Excel sheets, Word tables
+or selectable PDF text in left-aligned columns or labelled tickets. Scans,
+formulas, merged cells and unclear headings can block import. Remove the
+flagged file and use a clearer export. Never fill in an unknown count as
+zero. Adding or removing files restarts review. Up to 20 files, 5 MB each,
+5,000 total data rows and 500 work orders per plan.

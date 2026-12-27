@@ -70,6 +70,7 @@ async function archive(bytes: Uint8Array) {
 				)
 			)
 				stop(invalid);
+			if (files.has(name)) stop(invalid);
 			files.set(name, doc);
 		}
 		if (!files.has("[Content_Types].xml") || !files.has("_rels/.rels"))
@@ -105,7 +106,11 @@ function word(doc: Document, source: string) {
 			"Complex Word layout. Use a plain document with an unmerged table or labelled work order.",
 		);
 	const paragraphs = all(doc, "p")
-		.filter((p) => !all(doc, "tc").some((c) => c.contains(p)))
+		.filter((p) => {
+			for (let parent = p.parentElement; parent; parent = parent.parentElement)
+				if (parent.localName === "tc") return false;
+			return true;
+		})
 		.map(text)
 		.filter((v) => v.trim());
 	if (!tables.length) return labelled(paragraphs, source);
@@ -142,8 +147,12 @@ function workbook(get: (name: string) => Document | undefined, source: string) {
 	const formats = styles && first(styles, "cellXfs");
 	const refs = all(rels, "Relationship");
 	const used = new Set<string>();
+	const names = new Set<string>();
 	const output: Row[] = [];
 	for (const sheet of all(book, "sheet")) {
+		const label = sheet.getAttribute("name")?.trim().toUpperCase();
+		if (!label || names.has(label)) stop(invalid);
+		names.add(label);
 		if ((sheet.getAttribute("state") ?? "visible") !== "visible")
 			stop(
 				"Hidden worksheets are ambiguous. Choose a visible values-only workbook.",
@@ -164,8 +173,12 @@ function workbook(get: (name: string) => Document | undefined, source: string) {
 			stop(
 				"Formulas, links, hidden or merged cells are ambiguous. Choose a visible values-only worksheet.",
 			);
+		const seen = new Set<number>();
 		const rows = all(xml, "row").map((r) => {
 			const line = Number(r.getAttribute("r"));
+			if (!Number.isSafeInteger(line) || line < 1 || seen.has(line))
+				stop(invalid);
+			seen.add(line);
 			const values = new Map<number, string>();
 			let width = 0;
 			for (const cell of all(r, "c")) {

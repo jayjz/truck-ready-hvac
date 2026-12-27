@@ -1,5 +1,5 @@
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
-import PDFWorker from "pdfjs-dist/build/pdf.worker.min.mjs?worker";
+import PDFWorker from "pdfjs-dist/build/pdf.worker.min.mjs?worker&inline";
 import { labelled, stop, table, type Row } from "./review.ts";
 
 // Load the local worker with the app, before any file is selected.

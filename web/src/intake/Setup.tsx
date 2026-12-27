@@ -505,6 +505,13 @@ export function Setup({
 															<option value="">
 																{key === "urgency" ? "Default medium" : missing}
 															</option>
+															{key === "urgency" &&
+																value &&
+																!levels.some((level) => level === value) && (
+																	<option disabled value={value}>
+																		Check priority · {value}
+																	</option>
+																)}
 															{options(
 																key === "urgency"
 																	? levels

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
@@ -21,3 +22,33 @@ writeFileSync("dist/THIRD-PARTY.txt", notices.join("\n\n"));
 console.log(
 	`Checked ${Object.keys(packages).length - 1} lock entries and bundled ${notices.length} license notices.`,
 );
+// One-file offline edition. Inline only the built local entry and pin its bytes in CSP.
+const index = readFileSync("dist/index.html", "utf8");
+function bundled(path) {
+	assert.match(path, /^\/assets\/[\w.-]+$/);
+	return readFileSync(`dist${path}`, "utf8").replaceAll("\r\n", "\n");
+}
+const js = bundled(index.match(/<script[^>]+src="([^"]+\.js)"/)[1]);
+const css = bundled(index.match(/<link[^>]+href="([^"]+\.css)"/)[1]);
+assert.doesNotMatch(js, /<\/script/i);
+assert.doesNotMatch(css, /<\/style/i);
+const hash = createHash("sha256").update(js).digest("base64");
+const portable = index
+	.replace("script-src 'self'", `script-src 'sha256-${hash}'`)
+	.replace("worker-src 'self' blob:", "worker-src blob:")
+	.replace("default-src 'self'", "default-src 'none'")
+	.replace("img-src 'self' data:", "img-src data:")
+	.replace(/<link rel="icon"[^>]+>/, "")
+	.replace(/<link rel="stylesheet"[^>]+>/, () => `<style>${css}</style>`)
+	.replace(
+		/<script type="module"[^>]+><\/script>/,
+		() => `<script type="module">${js}</script>`,
+	)
+	.replace(
+		/<\/body>\s*<\/html>\s*$/,
+		() =>
+			"<pre hidden>" +
+			notices.join("\n\n").replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
+			"</pre></body></html>",
+	);
+writeFileSync("dist/Truck-Ready.html", portable);

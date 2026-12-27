@@ -176,6 +176,19 @@ export function table(rows: GridRow[], source: string): Row[] {
 				"urgency",
 			].includes(k),
 	);
+	const quantity = clean(header.cells[keys.indexOf("count")] ?? "");
+	if (
+		(job && /on hand|stock/.test(quantity)) ||
+		(!job && /required|needed/.test(quantity)) ||
+		header.cells.some(
+			(v, i) =>
+				!keys[i] &&
+				/\b(qty|quantity|available|on order|allocated|on hand)\b/.test(
+					clean(v),
+				),
+		)
+	)
+		stop("Ambiguous quantity. Separate required parts from stock on hand.");
 	if (job && keys.some((k) => k === "point" || k === "cost"))
 		stop("Mixed stock and job fields. Choose separate tables.");
 	if (!job && !keys.includes("count"))
@@ -246,7 +259,8 @@ export function columns(row: Row): Field[] {
 		"tech",
 		...("parts" in row.values
 			? ["parts" as const]
-			: ["sku" as const, "count" as const, "urgency" as const]),
+			: ["sku" as const, "count" as const]),
+		"urgency",
 	];
 }
 export function validateFleet(fleet: string[]) {

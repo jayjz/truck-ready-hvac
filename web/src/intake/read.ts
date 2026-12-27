@@ -23,6 +23,9 @@ export async function extract(file: File): Promise<Row[]> {
 		} catch {
 			stop("Malformed CSV. Check commas, quotes and long rows.");
 		}
+		// A title and header may precede 5,000 lines. Never accept a truncated prefix.
+		if (records.length >= 5003)
+			stop("CSV exceeds 5,002 records including headings and blank lines.");
 		let n = 1;
 		rows = table(
 			records.map((cells) => {

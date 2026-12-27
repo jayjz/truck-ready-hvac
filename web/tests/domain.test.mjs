@@ -1,3 +1,4 @@
+import { table, review, labelled, columns } from "../src/intake/review.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -243,5 +244,73 @@ test("one day, eight vehicles, one shop and distinct external action", () => {
 	assert.equal(
 		scoped(x, { date: "2026-12-29", truck: "Van 8" }).summary.stage,
 		1,
+	);
+});
+test("intake rejects conflicting demand and stock headings", () => {
+	for (const cells of [
+		["SKU", "Name", "Required qty"],
+		["Work order", "SKU", "On hand"],
+		["SKU", "Qty", "Available"],
+		["SKU", "Qty", "Quantity"],
+		["Work order", "SKU", "Parts list"],
+	]) {
+		assert.throws(
+			() =>
+				table(
+					[
+						{ cells, line: 1 },
+						{ cells: ["A", "B", "1"], line: 2 },
+					],
+					"fixture",
+				),
+			/Ambiguous/,
+		);
+	}
+});
+test("review blocks inferred counts, duplicate lines, invalid dates and mismatched assignments", () => {
+	const stock = labelled(
+		["Part number: A", "Description: Filter", "Location: Shop", "On hand: 0"],
+		"count",
+	)[0];
+	const job = labelled(
+		[
+			"Work order: T",
+			"Service: Visit",
+			"Site: Shop",
+			"Truck: Van",
+			"Date: 2026-12-28",
+			"Parts: A:1",
+			"Priority: HIGH",
+		],
+		"ticket",
+	)[0];
+	const plan = (...rows) => review(rows, ["Van"], "Depot");
+	assert.ok(columns(job).includes("urgency"));
+	assert.equal(plan(job, stock).input.jobs[0].parts[0].urgency, "high");
+	assert.equal(plan(job, stock).input.stock[0].count, 0);
+	assert.equal(plan(job).input, undefined);
+	assert.deepEqual(review([job], ["Van"], "Depot", true).input.stock, []);
+	for (const [line, values] of [
+		[stock, { count: "" }],
+		[stock, { count: "-1" }],
+		[job, { parts: "A:0" }],
+		[job, { place: "" }],
+		[job, { place: "Other" }],
+		[job, { date: "01/02/26" }],
+		[job, { time: "25:00" }],
+	]) {
+		const changed = { ...line, values: { ...line.values, ...values } };
+		const result = plan(changed, line === stock ? job : stock);
+		assert.equal(result.input, undefined);
+		assert.ok(result.issues.has(0));
+	}
+	assert.match(plan(job, stock, job).issues.get(2), /Repeated/);
+	assert.match(plan(job, stock, stock).issues.get(2), /Duplicate/);
+	assert.match(
+		plan(job, stock, {
+			...job,
+			values: { ...job.values, site: "Elsewhere" },
+		}).issues.get(2),
+		/Conflicting/,
 	);
 });
